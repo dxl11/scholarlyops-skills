@@ -25,6 +25,7 @@
 python tools/validate_skills.py
 python -m unittest discover -s tests -v
 python -m unittest discover -s .agents/skills/manuscript-audit/tests -v
+python -m unittest discover -s .agents/skills/defensive-writing-audit/tests -v
 python tools/run_evals.py
 npx skills add . --list
 ```

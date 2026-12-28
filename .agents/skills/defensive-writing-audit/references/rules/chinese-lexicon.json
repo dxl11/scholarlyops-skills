@@ -1,0 +1,493 @@
+{
+  "skill": "defensive-writing-audit",
+  "language": "zh",
+  "version": "0.2.0-draft",
+  "spec_status": "phase3_detailed",
+  "match_policy": "Chinese entries are independently curated and are not treated as translations of the English lexicon. Phrase hits are candidates only. Final revision requires context and protection review.",
+  "category_context_judgment": {
+    "D01": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。",
+    "D02": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。",
+    "D03": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。",
+    "D04": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。",
+    "D05": "局限套话只有在后文没有新增限制信息时才考虑合并。样本量、测量和外部效度等不同类型局限必须保留。",
+    "D06": "研究范围或样本边界保留一次清晰表述即可。反复为未研究内容辩解可视为候选；人群、情境和分析限制不能默认删除。",
+    "D07": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。",
+    "D08": "先判断该句是本文结果、已有文献，还是未指明来源的说法。只能使用材料中已有来源进行归属，不得补造引用。“一般来说”可能只是话语衔接，需按功能判断。",
+    "D09": "若文中已经报告相应结果或方法，应直接陈述该贡献。若贡献仍属前瞻或未测量用途，保留必要缓和，不得改成已实现效果。"
+  },
+  "entries": {
+    "D01": [
+      {
+        "expression": "值得注意的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "需要指出的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "必须指出的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "有必要指出的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "需要强调的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "值得强调的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "不可忽视的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "应当注意的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "值得一提的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "需要特别说明的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "有必要强调的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "必须强调的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      },
+      {
+        "expression": "值得特别关注的是",
+        "candidate_only": true,
+        "context_judgment": "只把提示语当作候选。先看其后分句：若只是普通结果或论点，且删除提示语不损失方法、统计或解释信息，才考虑修改。中文提示语不等于英文 It is important to note that 的自动等价规则。"
+      }
+    ],
+    "D02": [
+      {
+        "expression": "可能有可能",
+        "candidate_only": true,
+        "context_judgment": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。"
+      },
+      {
+        "expression": "或许可能",
+        "candidate_only": true,
+        "context_judgment": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。"
+      },
+      {
+        "expression": "也许可能",
+        "candidate_only": true,
+        "context_judgment": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。"
+      },
+      {
+        "expression": "可能在一定程度上",
+        "candidate_only": true,
+        "context_judgment": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。"
+      },
+      {
+        "expression": "在某种程度上可能",
+        "candidate_only": true,
+        "context_judgment": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。"
+      },
+      {
+        "expression": "不排除存在一定可能性",
+        "candidate_only": true,
+        "context_judgment": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。"
+      },
+      {
+        "expression": "可能在某种程度上具有",
+        "candidate_only": true,
+        "context_judgment": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。"
+      },
+      {
+        "expression": "或许可以认为",
+        "candidate_only": true,
+        "context_judgment": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。"
+      },
+      {
+        "expression": "可能在一定程度上说明",
+        "candidate_only": true,
+        "context_judgment": "检测叠加或套叠的不确定表达，不因单独出现“可能/或许”就修改。简化后必须保持原证据强度，不得把关联写成因果。"
+      }
+    ],
+    "D03": [
+      {
+        "expression": "本研究并不是要证明",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。"
+      },
+      {
+        "expression": "本文并不试图说明",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。"
+      },
+      {
+        "expression": "本文并不试图证明",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。不得仅因出现该短语就自动删除。"
+      },
+      {
+        "expression": "我们并不意味着",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。"
+      },
+      {
+        "expression": "我们并不声称",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。"
+      },
+      {
+        "expression": "这并不意味着",
+        "candidate_only": true,
+        "context_judgment": "常用于阻止过度解读。若后文给出证据或设计理由，应保留。"
+      },
+      {
+        "expression": "需要明确的是，本研究并未",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。"
+      },
+      {
+        "expression": "本研究无意于",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。"
+      },
+      {
+        "expression": "本文不打算讨论",
+        "candidate_only": true,
+        "context_judgment": "可能属于预防性辩解或范围说明，必须按句子功能归类，不能只因字面命中就删除。"
+      },
+      {
+        "expression": "我们并非认为",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。"
+      },
+      {
+        "expression": "不应将此理解为",
+        "candidate_only": true,
+        "context_judgment": "常用于保护因果或更强结论边界。与设计或证据限制连用时应保留。"
+      },
+      {
+        "expression": "本文并不主张",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。"
+      },
+      {
+        "expression": "需要强调，本研究并没有",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是否在做必要的概念区分或因果边界说明。空洞否认极端解读可考虑修改；与设计绑定的限定应保留。中文“本文不打算讨论”还可能属于范围说明，需按功能归类。"
+      }
+    ],
+    "D04": [
+      {
+        "expression": "仅仅提供了一些初步认识",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      },
+      {
+        "expression": "只是一次初步尝试",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      },
+      {
+        "expression": "贡献相对有限",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      },
+      {
+        "expression": "仅能提供有限参考",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      },
+      {
+        "expression": "只是提供了一定启示",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      },
+      {
+        "expression": "研究价值相对有限",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      },
+      {
+        "expression": "只能在一定程度上",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      },
+      {
+        "expression": "仅仅进行了初步探索",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      },
+      {
+        "expression": "还远远不够全面",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      },
+      {
+        "expression": "只是对问题进行了简单讨论",
+        "candidate_only": true,
+        "context_judgment": "区分修辞性自我贬低与对探索性、预实验或初步评估的真实描述。不得把真实的初步评估改成确定性结论。"
+      }
+    ],
+    "D05": [
+      {
+        "expression": "本研究存在一定局限性",
+        "candidate_only": true,
+        "context_judgment": "局限套话只有在后文没有新增限制信息时才考虑合并。样本量、测量和外部效度等不同类型局限必须保留。"
+      },
+      {
+        "expression": "需要承认本研究的局限",
+        "candidate_only": true,
+        "context_judgment": "局限套话只有在后文没有新增限制信息时才考虑合并。样本量、测量和外部效度等不同类型局限必须保留。"
+      },
+      {
+        "expression": "必须考虑本研究的不足",
+        "candidate_only": true,
+        "context_judgment": "局限套话只有在后文没有新增限制信息时才考虑合并。样本量、测量和外部效度等不同类型局限必须保留。"
+      },
+      {
+        "expression": "解释结果时需要保持谨慎",
+        "candidate_only": true,
+        "context_judgment": "局限套话只有在后文没有新增限制信息时才考虑合并。样本量、测量和外部效度等不同类型局限必须保留。"
+      },
+      {
+        "expression": "研究结果应结合局限性进行理解",
+        "candidate_only": true,
+        "context_judgment": "局限套话只有在后文没有新增限制信息时才考虑合并。样本量、测量和外部效度等不同类型局限必须保留。"
+      },
+      {
+        "expression": "本研究仍存在一些不足",
+        "candidate_only": true,
+        "context_judgment": "局限套话只有在后文没有新增限制信息时才考虑合并。样本量、测量和外部效度等不同类型局限必须保留。"
+      },
+      {
+        "expression": "需要充分认识到研究的局限",
+        "candidate_only": true,
+        "context_judgment": "局限套话只有在后文没有新增限制信息时才考虑合并。样本量、测量和外部效度等不同类型局限必须保留。"
+      },
+      {
+        "expression": "本研究的结论应谨慎解读",
+        "candidate_only": true,
+        "context_judgment": "局限套话只有在后文没有新增限制信息时才考虑合并。样本量、测量和外部效度等不同类型局限必须保留。"
+      }
+    ],
+    "D06": [
+      {
+        "expression": "超出了本研究的范围",
+        "candidate_only": true,
+        "context_judgment": "研究范围或样本边界保留一次清晰表述即可。反复为未研究内容辩解可视为候选；人群、情境和分析限制不能默认删除。"
+      },
+      {
+        "expression": "不属于本研究的讨论范围",
+        "candidate_only": true,
+        "context_judgment": "研究范围或样本边界保留一次清晰表述即可。反复为未研究内容辩解可视为候选；人群、情境和分析限制不能默认删除。"
+      },
+      {
+        "expression": "本文不涉及",
+        "candidate_only": true,
+        "context_judgment": "研究范围或样本边界保留一次清晰表述即可。反复为未研究内容辩解可视为候选；人群、情境和分析限制不能默认删除。"
+      },
+      {
+        "expression": "本研究并未考察",
+        "candidate_only": true,
+        "context_judgment": "研究范围或样本边界保留一次清晰表述即可。反复为未研究内容辩解可视为候选；人群、情境和分析限制不能默认删除。"
+      },
+      {
+        "expression": "本文不打算讨论",
+        "candidate_only": true,
+        "context_judgment": "可能属于预防性辩解或范围说明，必须按句子功能归类，不能只因字面命中就删除。"
+      },
+      {
+        "expression": "该问题不在本文研究范围内",
+        "candidate_only": true,
+        "context_judgment": "研究范围或样本边界保留一次清晰表述即可。反复为未研究内容辩解可视为候选；人群、情境和分析限制不能默认删除。"
+      },
+      {
+        "expression": "本研究仅关注",
+        "candidate_only": true,
+        "context_judgment": "通常是必要的范围定义，默认保留一次清晰表述。"
+      },
+      {
+        "expression": "本文不涉及这一方面",
+        "candidate_only": true,
+        "context_judgment": "研究范围或样本边界保留一次清晰表述即可。反复为未研究内容辩解可视为候选；人群、情境和分析限制不能默认删除。"
+      },
+      {
+        "expression": "相关问题留待未来研究",
+        "candidate_only": true,
+        "context_judgment": "研究范围或样本边界保留一次清晰表述即可。反复为未研究内容辩解可视为候选；人群、情境和分析限制不能默认删除。"
+      },
+      {
+        "expression": "对这一问题的深入讨论超出本文范围",
+        "candidate_only": true,
+        "context_judgment": "研究范围或样本边界保留一次清晰表述即可。反复为未研究内容辩解可视为候选；人群、情境和分析限制不能默认删除。"
+      }
+    ],
+    "D07": [
+      {
+        "expression": "尽管在某种程度上",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      },
+      {
+        "expression": "虽然不能完全排除",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      },
+      {
+        "expression": "不可否认的是",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      },
+      {
+        "expression": "从某种意义上来说",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      },
+      {
+        "expression": "在一定程度上可以认为",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      },
+      {
+        "expression": "尽管如此，仍然需要指出",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      },
+      {
+        "expression": "也不能忽视的是",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      },
+      {
+        "expression": "另一方面，也可能存在",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      },
+      {
+        "expression": "尽管这一点可能成立",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      },
+      {
+        "expression": "但仍然有必要强调",
+        "candidate_only": true,
+        "context_judgment": "不能因为出现“虽然/尽管/然而”就删除。若让步引入真实局限或反例，应保留；只简化没有实质让步内容的连续缓和。"
+      }
+    ],
+    "D08": [
+      {
+        "expression": "通常认为",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是本文结果、已有文献，还是未指明来源的说法。只能使用材料中已有来源进行归属，不得补造引用。“一般来说”可能只是话语衔接，需按功能判断。"
+      },
+      {
+        "expression": "普遍认为",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是本文结果、已有文献，还是未指明来源的说法。只能使用材料中已有来源进行归属，不得补造引用。“一般来说”可能只是话语衔接，需按功能判断。"
+      },
+      {
+        "expression": "有观点认为",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是本文结果、已有文献，还是未指明来源的说法。只能使用材料中已有来源进行归属，不得补造引用。“一般来说”可能只是话语衔接，需按功能判断。"
+      },
+      {
+        "expression": "有人认为",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是本文结果、已有文献，还是未指明来源的说法。只能使用材料中已有来源进行归属，不得补造引用。“一般来说”可能只是话语衔接，需按功能判断。"
+      },
+      {
+        "expression": "一般来说",
+        "candidate_only": true,
+        "context_judgment": "可能是话语衔接，不一定是模糊文献来源；需看是否在提出无归属的事实主张。"
+      },
+      {
+        "expression": "可以认为",
+        "candidate_only": true,
+        "context_judgment": "可能是作者推论标记。若前后已有证据，不必仅因该词修改。"
+      },
+      {
+        "expression": "可能有人会认为",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是本文结果、已有文献，还是未指明来源的说法。只能使用材料中已有来源进行归属，不得补造引用。“一般来说”可能只是话语衔接，需按功能判断。"
+      },
+      {
+        "expression": "有理由相信",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是本文结果、已有文献，还是未指明来源的说法。只能使用材料中已有来源进行归属，不得补造引用。“一般来说”可能只是话语衔接，需按功能判断。"
+      },
+      {
+        "expression": "通常被认为",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是本文结果、已有文献，还是未指明来源的说法。只能使用材料中已有来源进行归属，不得补造引用。“一般来说”可能只是话语衔接，需按功能判断。"
+      },
+      {
+        "expression": "研究者普遍认为",
+        "candidate_only": true,
+        "context_judgment": "先判断该句是本文结果、已有文献，还是未指明来源的说法。只能使用材料中已有来源进行归属，不得补造引用。“一般来说”可能只是话语衔接，需按功能判断。"
+      }
+    ],
+    "D09": [
+      {
+        "expression": "可能提供一定启示",
+        "candidate_only": true,
+        "context_judgment": "若文中已经报告相应结果或方法，应直接陈述该贡献。若贡献仍属前瞻或未测量用途，保留必要缓和，不得改成已实现效果。"
+      },
+      {
+        "expression": "或许有助于理解",
+        "candidate_only": true,
+        "context_judgment": "若文中已经报告相应结果或方法，应直接陈述该贡献。若贡献仍属前瞻或未测量用途，保留必要缓和，不得改成已实现效果。"
+      },
+      {
+        "expression": "可能在一定程度上促进",
+        "candidate_only": true,
+        "context_judgment": "若文中已经报告相应结果或方法，应直接陈述该贡献。若贡献仍属前瞻或未测量用途，保留必要缓和，不得改成已实现效果。"
+      },
+      {
+        "expression": "或许可以提供参考",
+        "candidate_only": true,
+        "context_judgment": "若文中已经报告相应结果或方法，应直接陈述该贡献。若贡献仍属前瞻或未测量用途，保留必要缓和，不得改成已实现效果。"
+      },
+      {
+        "expression": "可能具有一定价值",
+        "candidate_only": true,
+        "context_judgment": "若文中已经报告相应结果或方法，应直接陈述该贡献。若贡献仍属前瞻或未测量用途，保留必要缓和，不得改成已实现效果。"
+      },
+      {
+        "expression": "可能为未来研究提供帮助",
+        "candidate_only": true,
+        "context_judgment": "若文中已经报告相应结果或方法，应直接陈述该贡献。若贡献仍属前瞻或未测量用途，保留必要缓和，不得改成已实现效果。"
+      },
+      {
+        "expression": "可能有助于推动相关研究",
+        "candidate_only": true,
+        "context_judgment": "若文中已经报告相应结果或方法，应直接陈述该贡献。若贡献仍属前瞻或未测量用途，保留必要缓和，不得改成已实现效果。"
+      },
+      {
+        "expression": "或许能够丰富相关认识",
+        "candidate_only": true,
+        "context_judgment": "若文中已经报告相应结果或方法，应直接陈述该贡献。若贡献仍属前瞻或未测量用途，保留必要缓和，不得改成已实现效果。"
+      }
+    ]
+  }
+}

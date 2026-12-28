@@ -16,6 +16,20 @@ evals/
 └── runs/              # tools/run_evals.py（当前仅 manuscript-audit）
 ```
 
+`defensive-writing-audit` 的合成夹具放在 Skill 目录内，以便独立安装后仍可回归：
+
+```text
+.agents/skills/defensive-writing-audit/tests/fixtures/cases.json
+```
+
+本地运行：
+
+```bash
+python .agents/skills/defensive-writing-audit/scripts/run_case_eval.py
+```
+
+这些夹具指标只描述封闭合成集，不是真实稿件准确率。`tools/run_evals.py` 当前不评分该 Skill。
+
 ## 案例 mode
 
 | mode | 含义 | 本地运行器行为 |

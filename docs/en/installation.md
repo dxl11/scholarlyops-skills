@@ -9,7 +9,7 @@ English | [简体中文](../zh-CN/installation.md)
 Repo: [`https://github.com/dxl11/scholarlyops-skills`](https://github.com/dxl11/scholarlyops-skills)  
 Canonical source (single tree): `.agents/skills/<skill-name>/` (`SKILL.md`, `references/`, `scripts/`, `examples/`, …)
 
-Five skills: `research-context` · `literature-search` · `evidence-writing` · `manuscript-audit` · `review-response` (all **Draft**)
+Six skills: `research-context` · `literature-search` · `evidence-writing` · `manuscript-audit` · `review-response` · `defensive-writing-audit` (all **Draft**)
 
 ---
 
@@ -25,12 +25,13 @@ Please install ScholarlyOps skills for me.
 Repository: https://github.com/dxl11/scholarlyops-skills
 Canonical path: .agents/skills/
 
-Five skills (list them first; let me choose all or a subset):
+Six skills (list them first; let me choose all or a subset):
 1. research-context
 2. literature-search
 3. evidence-writing
 4. manuscript-audit
 5. review-response
+6. defensive-writing-audit
 
 Requirements:
 1. Identify the current Agent name and OS (Windows / macOS / Linux).
@@ -47,7 +48,7 @@ Requirements:
 
 | Step | Behavior |
 |------|----------|
-| Inventory | Show the five skills; confirm all vs subset |
+| Inventory | Show the six skills; confirm all vs subset |
 | Path | Follow “Verified paths per Agent” below |
 | No silent overwrite | Ask before replace/backup/skip |
 | Verify | Report paths; remind to restart / new turn before testing load |
@@ -163,10 +164,11 @@ Same `npx` commands on Windows PowerShell, macOS, and Linux. Inspect common land
 | Landed in project, not global | Reinstall with `--global` or copy to user-level dirs |
 | Name conflict | Backup first; Codex installer aborts if destination exists |
 | Permission errors | Don’t blindly elevate; use a writable user home path |
-| CLI shows fewer than 5 skills | Ensure GitHub has the latest commit; or `npx skills add . --list` on a local clone |
+| CLI shows fewer skills than the current inventory | Ensure GitHub has the latest commit; or `npx skills add . --list` on a local clone |
 | Update | `npx skills update --global` or Agent re-sync with overwrite confirmation |
 | Uninstall | `npx skills remove …` or delete the user-level skill folder after confirming the path |
 | manuscript-audit scripts | Python 3.10+; run from the **installed** skill `scripts/` |
+| defensive-writing-audit scripts | Python 3.10+; run from the **installed** skill `scripts/` |
 | Safety | No secrets in skill files; no untrusted install scripts; only trusted repo sources |
 
 ---
@@ -188,6 +190,7 @@ Edit only `.agents/skills/`.
 | Check | Status |
 |-------|--------|
 | Local tree has 5 skills; `npx skills add . --list` | Verified in maintainer env |
+| CLI rediscovery after adding `defensive-writing-audit` | **Not re-run in this phase** |
 | Cursor global landing via CLI `--copy` | Previously verified for `manuscript-audit`; not re-run this phase |
 | Cursor IDE `/` load | **Pending** user smoke-test |
 | Codex `$skill-installer` + this repo URL | **Docs checked**; **not end-to-end tested here** |

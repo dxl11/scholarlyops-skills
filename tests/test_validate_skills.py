@@ -70,7 +70,7 @@ class TestRepoValidation(unittest.TestCase):
             "agent_global_install",
         )
 
-    def test_five_skills_present(self) -> None:
+    def test_registered_skills_present(self) -> None:
         skills = ROOT / ".agents" / "skills"
         for name in (
             "research-context",
@@ -78,6 +78,7 @@ class TestRepoValidation(unittest.TestCase):
             "manuscript-audit",
             "review-response",
             "literature-search",
+            "defensive-writing-audit",
         ):
             self.assertTrue((skills / name / "SKILL.md").is_file(), name)
 

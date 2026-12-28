@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholarlyops.local/defensive-writing-audit/report.schema.json",
+  "title": "DefensiveWritingAuditReport",
+  "type": "object",
+  "required": [
+    "document_summary",
+    "category_summary",
+    "overall_risk",
+    "findings",
+    "repeated_patterns",
+    "protected_expressions",
+    "revision_summary",
+    "verification"
+  ],
+  "properties": {
+    "document_summary": {
+      "type": "object",
+      "required": [
+        "total_sentences",
+        "total_findings",
+        "high_risk",
+        "moderate_risk",
+        "low_risk",
+        "protected_findings"
+      ],
+      "properties": {
+        "total_sentences": {"type": "integer", "minimum": 0},
+        "total_findings": {"type": "integer", "minimum": 0},
+        "high_risk": {"type": "integer", "minimum": 0},
+        "moderate_risk": {"type": "integer", "minimum": 0},
+        "low_risk": {"type": "integer", "minimum": 0},
+        "protected_findings": {"type": "integer", "minimum": 0}
+      }
+    },
+    "category_summary": {"type": "object"},
+    "overall_risk": {
+      "type": "object",
+      "required": ["score", "level"],
+      "properties": {
+        "score": {"type": "number", "minimum": 0, "maximum": 100},
+        "level": {"type": "string"},
+        "disclaimer": {"type": "string"}
+      }
+    },
+    "findings": {"type": "array"},
+    "repeated_patterns": {"type": "array"},
+    "protected_expressions": {"type": "array"},
+    "revision_summary": {"type": "object"},
+    "semantic_status": {"type": "object"},
+    "pipeline": {"type": "array", "items": {"type": "string"}},
+    "verification": {
+      "type": "object",
+      "required": [
+        "meaning_preserved",
+        "evidence_strength_preserved",
+        "limitations_preserved",
+        "citations_preserved"
+      ],
+      "properties": {
+        "meaning_preserved": {"type": ["boolean", "null"]},
+        "evidence_strength_preserved": {"type": ["boolean", "null"]},
+        "limitations_preserved": {"type": ["boolean", "null"]},
+        "citations_preserved": {"type": ["boolean", "null"]},
+        "status": {"type": ["string", "null"]}
+      }
+    },
+    "limits": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

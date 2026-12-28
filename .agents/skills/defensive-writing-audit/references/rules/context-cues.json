@@ -1,0 +1,60 @@
+{
+  "skill": "defensive-writing-audit",
+  "version": "0.3.0-draft",
+  "notes": "Heuristic context cues for the deterministic semantic layer. These cues reduce keyword false positives; they are not a language-model judgment.",
+  "paragraph_roles": {
+    "methods": ["methods", "method", "materials and methods", "方法", "研究方法"],
+    "results": ["results", "findings", "结果", "研究结果"],
+    "discussion": ["discussion", "讨论"],
+    "limitations": ["limitations", "limitation", "局限", "研究局限", "不足"],
+    "introduction": ["introduction", "background", "引言", "背景"],
+    "conclusion": ["conclusion", "结论"]
+  },
+  "methodological_cues": [
+    "validation set",
+    "test set",
+    "training set",
+    "calculated",
+    "computed",
+    "measured using",
+    "excluded",
+    "inclusion criteria",
+    "rather than",
+    "because",
+    "验证集",
+    "测试集",
+    "训练集",
+    "计算得到",
+    "排除",
+    "纳入标准",
+    "而不是",
+    "因为"
+  ],
+  "ordinary_claim_cues": [
+    "achieved",
+    "increased",
+    "decreased",
+    "higher",
+    "lower",
+    "showed",
+    "found",
+    "outperformed",
+    "高于",
+    "低于",
+    "提高",
+    "下降",
+    "发现",
+    "显示"
+  ],
+  "direct_statement_blockers": [
+    "may",
+    "might",
+    "could",
+    "associated",
+    "association",
+    "suggest",
+    "可能",
+    "关联",
+    "提示"
+  ]
+}

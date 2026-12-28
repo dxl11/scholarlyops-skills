@@ -30,7 +30,7 @@
 
 ScholarlyOps 不是零散提示词合集，而是面向科研生命周期的 **Agent Skills** 工具包。它把“写得像论文”收束为可执行的证据约束：重要主张尽量连回材料，改写可追溯，一致性问题可分级报告，审稿意见可逐条映射。
 
-它当前覆盖五条核心工作流：
+它当前覆盖六条核心工作流：
 
 | 场景 | Skill | 作用 |
 |------|-------|------|
@@ -39,8 +39,9 @@ ScholarlyOps 不是零散提示词合集，而是面向科研生命周期的 **A
 | 段落流畅但证据稀薄 | [`evidence-writing`](.agents/skills/evidence-writing/) | 在证据约束下起草或改写，避免无据拔高结论 |
 | 摘要、正文、图注、结论对不上 | [`manuscript-audit`](.agents/skills/manuscript-audit/) | 做一致性与证据风险审计（含可运行的启发式脚本检查） |
 | 审稿意见多、修改难追踪 | [`review-response`](.agents/skills/review-response/) | 拆分意见并关联修改、证据与回复状态 |
+| 免责声明、叠加缓和或自我削弱过多 | [`defensive-writing-audit`](.agents/skills/defensive-writing-audit/) | 识别不必要的防御性写作，并在保持科学含义的前提下给出可追溯修改建议 |
 
-五个 Skill 目前均为 **Draft**：流程与边界已写清，并配有本地结构验证与合成评测；**尚未**达到 Beta/Stable，也**未**完成大规模真实稿件 / 真实数据库执行验证。
+六个 Skill 目前均为 **Draft**：流程与边界已写清，并配有本地结构验证与合成评测；**尚未**达到 Beta/Stable，也**未**完成大规模真实稿件 / 真实数据库执行验证。
 
 ## 它解决什么问题
 
@@ -67,12 +68,15 @@ ScholarlyOps 针对这些问题给出可检查的工作方式：
 | [`evidence-writing`](.agents/skills/evidence-writing/) | 证据约束写作 | 主张—证据映射下的起草与改写 | Draft |
 | [`manuscript-audit`](.agents/skills/manuscript-audit/) | 论文一致性审计 | 跨章节一致性；数值/单位等启发式程序检查 + 语义复核指引 | Draft |
 | [`review-response`](.agents/skills/review-response/) | 审稿意见回复 | 意见拆分、修改映射、状态与待作者决定项 | Draft |
+| [`defensive-writing-audit`](.agents/skills/defensive-writing-audit/) | 防御性写作审计 | 区分必要科学谨慎与无信息增量的防御措辞；默认不覆盖原稿 | Draft |
 
 成熟度定义见 [产品规格](docs/PRODUCT_SPEC.md)：`Draft` / `Beta` / `Stable`。当前无一 Skill 超过 Draft。
 
 `literature-search` 默认只产出**策略与查询草案**，不虚构命中数；仅在具备真实检索工具与权限时进入 Search Assisted。PubMed / Scopus / WoS / Google Scholar 语法为基于官方帮助的摘要级核对，执行前仍须对照现行帮助页。
 
 `manuscript-audit` 的本地脚本可检出部分**字面数值冲突**与**单位 token 冲突**，并区分格式差与四舍五入容差；这不等于完整的科研语义审计，也不能替代作者与领域专家判断。
+
+`defensive-writing-audit` 只处理不必要的防御性措辞。它不把 `may` / `suggest` 直接当禁用词，不把科学谨慎改成更强结论，也不判断文本是否由 AI 生成。证据是否充分仍看 `evidence-writing`，跨章节一致性仍看 `manuscript-audit`。
 
 ## 快速开始（推荐：让 Agent 帮你安装）
 
@@ -84,7 +88,7 @@ ScholarlyOps 针对这些问题给出可检查的工作方式：
 请帮我安装 ScholarlyOps Skills。
 仓库：https://github.com/dxl11/scholarlyops-skills
 权威路径：.agents/skills/
-五个 Skills：research-context、literature-search、evidence-writing、manuscript-audit、review-response。
+六个 Skills：research-context、literature-search、evidence-writing、manuscript-audit、review-response、defensive-writing-audit。
 请先列出并让我选择全部或指定几个；优先用本 Agent 官方安装方式；装到用户全局目录；目标已存在须先确认再覆盖；装完报告路径与如何验证加载；失败则说明原因与 CLI/文档替代方案。
 ```
 
@@ -117,12 +121,22 @@ python tools/validate_skills.py
 
 合成案例：[`evals/cases/manuscript-audit/`](evals/cases/manuscript-audit/)
 
+### 使用示例（defensive-writing-audit）
+
+1. 使用稿件副本，勿默认覆盖原稿。
+2. 启用 `defensive-writing-audit`，提供论文、段落或审稿回复。
+3. 需要程序检查时，在该 Skill 安装目录运行 `python scripts/run_workflow.py --mode Audit --input <file>`。
+4. 阅读保留项、修改建议和待确认项；自动修改只写入新文件。
+
+Skill 内合成夹具：[`.agents/skills/defensive-writing-audit/tests/fixtures/cases.json`](.agents/skills/defensive-writing-audit/tests/fixtures/cases.json)。这些夹具指标不得宣传为真实稿件准确率。
+
 ## 项目状态与已知限制
 
 > 本项目处于**开发中**。请勿将下列信息理解为已正式发布或已获认证。
 
 - 全部 Skills 为 **Draft**；未做大规模真实论文 / 真实库检索验证。
 - `literature-search` 合成案例见 [`evals/cases/literature-search/`](evals/cases/literature-search/)（本地运行器对语义案例 skip，不记为通过）。
+- `defensive-writing-audit` 合成夹具见 [`.agents/skills/defensive-writing-audit/tests/fixtures/cases.json`](.agents/skills/defensive-writing-audit/tests/fixtures/cases.json)；夹具指标不得宣传为真实稿件准确率。
 - **许可证尚未确定**；在添加 `LICENSE` 之前，不得宣称 MIT、Apache-2.0 或其他许可证。见 [open-questions.md](docs/decisions/open-questions.md)。
 - 正式 GitHub 远程地址、商标与品牌法律清核仍待确认；元数据见 [`project.json`](project.json)。
 - `run_evals.py` 仅自动评分**确定性脚本**案例；需 Agent/人工的语义案例会 skip，**不**记为通过。
@@ -155,6 +169,7 @@ scholarlyops-skills/
 python tools/validate_skills.py
 python -m unittest discover -s tests -v
 python -m unittest discover -s .agents/skills/manuscript-audit/tests -v
+python -m unittest discover -s .agents/skills/defensive-writing-audit/tests -v
 python tools/run_evals.py
 ```
 

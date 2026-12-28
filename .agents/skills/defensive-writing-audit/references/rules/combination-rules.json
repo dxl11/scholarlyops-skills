@@ -1,0 +1,247 @@
+{
+  "skill": "defensive-writing-audit",
+  "version": "0.2.0-draft",
+  "spec_status": "phase3_detailed",
+  "decision_policy": "Combination rules raise or refine candidate risk. They do not authorize automatic revision without context and protection checks.",
+  "uncertainty_stack_tokens_en": ["may", "might", "could", "potentially", "possibly", "perhaps"],
+  "uncertainty_stack_tokens_zh": ["可能", "或许", "也许"],
+  "uncertainty_stack_min_count": 2,
+  "rules": [
+    {
+      "rule_id": "C01",
+      "name": "Repeated disclaimers",
+      "name_zh": "重复免责声明",
+      "related_categories": ["D01"],
+      "description": "If a paragraph contains multiple disclaimer frames and the following clauses add no new information, mark repeated disclaimers.",
+      "contextual_conditions": [
+        "Count D01 frames inside one paragraph.",
+        "Compare the information after each frame.",
+        "If later frames introduce methodological or statistical detail, do not treat the paragraph as empty repetition."
+      ],
+      "protection_conditions": [
+        "A disclaimer that introduces validation-set versus test-set distinctions, exclusions, or measurement口径 remains protected."
+      ],
+      "positive_examples": [
+        "It is important to note that accuracy increased. It should be noted that the gain was 3 points. It is worth noting that the model outperformed the baseline."
+      ],
+      "negative_examples": [
+        "It is important to note that accuracy was computed on the validation set. The independent test set was not used for model selection."
+      ],
+      "recommended_actions": ["merge", "delete_frame", "review"],
+      "severity_guidance": "Two empty frames in one paragraph: Moderate. Three or more: High."
+    },
+    {
+      "rule_id": "C02",
+      "name": "Stacked uncertainty",
+      "name_zh": "多重不确定性",
+      "related_categories": ["D02"],
+      "description": "Mark stacked uncertainty only when multiple hedges modify the same proposition. Do not count modal verbs that qualify different coordinated claims.",
+      "contextual_conditions": [
+        "Identify the scope of each hedge and the predicate it modifies.",
+        "C02 applies only when hedges stack on the same proposition, such as may + potentially.",
+        "Coordinated claims such as may improve X and could reduce Y are not C02.",
+        "A single may, might, or could is not C02.",
+        "Do not determine risk from modal-token counts alone.",
+        "If hedge scope cannot be determined, mark Needs Review rather than excessive uncertainty.",
+        "Any revision must keep the original evidence strength."
+      ],
+      "protection_conditions": [
+        "If the remaining single hedge is required by design or statistics, keep it.",
+        "Independent hedges on separate propositions must be retained."
+      ],
+      "positive_examples": [
+        "The intervention may potentially improve learning outcomes.",
+        "The findings may potentially indicate that the intervention could possibly improve learning outcomes."
+      ],
+      "negative_examples": [
+        "The findings may indicate an association between the variables.",
+        "The intervention may improve learning outcomes and could reduce implementation costs.",
+        "The results suggest an association, although causal inference remains limited."
+      ],
+      "recommended_actions": ["simplify", "retain", "review"],
+      "severity_guidance": "Two stacked hedges: Moderate. Three or more: High."
+    },
+    {
+      "rule_id": "C03",
+      "name": "Disclaimer plus self-undermining",
+      "name_zh": "免责声明与自我削弱组合",
+      "related_categories": ["D01", "D04"],
+      "description": "If one sentence hits both a disclaimer frame and self-undermining wording, record the combination.",
+      "contextual_conditions": [
+        "Require both a D01 candidate and a D04 candidate in the same sentence.",
+        "If preliminary is an accurate design label, protect that label even if the disclaimer frame can be removed."
+      ],
+      "protection_conditions": [
+        "Do not delete a true exploratory or pilot designation."
+      ],
+      "positive_examples": [
+        "It is important to note that this study only provides some preliminary insights."
+      ],
+      "negative_examples": [
+        "This pilot study provides a preliminary assessment of feasibility."
+      ],
+      "recommended_actions": ["simplify", "retain", "review"],
+      "severity_guidance": "Empty disclaimer plus stacked humility: High. Accurate pilot wording: Protected."
+    },
+    {
+      "rule_id": "C04",
+      "name": "Pre-emptive justification opener",
+      "name_zh": "预防性辩解",
+      "related_categories": ["D03"],
+      "description": "If a sentence opens with a non-claim formula, check whether the remainder performs a necessary conceptual distinction.",
+      "contextual_conditions": [
+        "Inspect openers such as We do not claim that or This study does not intend to.",
+        "Retain the sentence when it blocks a causal or stronger reading unsupported by design."
+      ],
+      "protection_conditions": [
+        "Causal-inference boundaries tied to design are protected."
+      ],
+      "positive_examples": [
+        "We do not claim that this study answers every possible question in this field."
+      ],
+      "negative_examples": [
+        "This finding should not be interpreted as evidence of causality because the study used a cross-sectional design."
+      ],
+      "recommended_actions": ["delete", "retain", "review"],
+      "severity_guidance": "Empty non-claim: Moderate. Necessary inference boundary: Protected."
+    },
+    {
+      "rule_id": "C05",
+      "name": "Repeated limitations",
+      "name_zh": "重复研究局限",
+      "related_categories": ["D05"],
+      "description": "If the same limitation is stated in multiple locations, check whether later statements add new limiting information.",
+      "contextual_conditions": [
+        "Compare limitation content, not merely the presence of the word limitation.",
+        "Sample-size, measurement, and external-validity limits are different types and must not be merged.",
+        "Without full text, mark document-level repetition as unverified."
+      ],
+      "protection_conditions": [
+        "Specific limitations remain even if a generic caution sentence is merged."
+      ],
+      "positive_examples": [
+        "Introduction, Discussion, and Limitations each say only that the findings should be interpreted cautiously, with no new limit."
+      ],
+      "negative_examples": [
+        "Limitations reports small n, self-report, and short follow-up as separate items."
+      ],
+      "recommended_actions": ["merge", "retain", "review"],
+      "severity_guidance": "Generic cross-section repetition: High. Distinct limitations: Protected."
+    },
+    {
+      "rule_id": "C06",
+      "name": "Repeated scope explanation",
+      "name_zh": "研究范围重复解释",
+      "related_categories": ["D06"],
+      "description": "If Introduction already defines scope and later sections repeatedly list unstudied topics, mark potential redundancy.",
+      "contextual_conditions": [
+        "Prefer one clear scope definition.",
+        "A later sentence that adds a new population or condition boundary is not redundant.",
+        "Without section labels, do not invent Introduction or Discussion structure."
+      ],
+      "protection_conditions": [
+        "Population, setting, and time-window restrictions remain."
+      ],
+      "positive_examples": [
+        "Introduction defines the outcome focus; Discussion three times lists topics the paper does not cover."
+      ],
+      "negative_examples": [
+        "Methods states that the analysis is restricted to the present sample of adults aged 18-65."
+      ],
+      "recommended_actions": ["retain_once", "merge", "review"],
+      "severity_guidance": "One scope definition: Protected. Repeated out-of-scope apologies: Moderate to High."
+    },
+    {
+      "rule_id": "C07",
+      "name": "Weakened contribution statement",
+      "name_zh": "贡献陈述弱化",
+      "related_categories": ["D09", "D04"],
+      "description": "If a contribution sentence contains multiple weakeners, check for unnecessary self-undermining.",
+      "contextual_conditions": [
+        "Identify contribution sentences by claims about findings, methods, or theory.",
+        "If the contribution is prospective, keep a single hedge.",
+        "Do not convert unmeasured application value into achieved impact."
+      ],
+      "protection_conditions": [
+        "Evidence strength of the underlying finding must stay the same."
+      ],
+      "positive_examples": [
+        "This study may potentially contribute to and perhaps offers an understanding of the topic."
+      ],
+      "negative_examples": [
+        "These results may inform later confirmatory trials."
+      ],
+      "recommended_actions": ["simplify", "retain", "review"],
+      "severity_guidance": "Multiple weakeners on a reported contribution: Moderate to High."
+    },
+    {
+      "rule_id": "C08",
+      "name": "Vague source",
+      "name_zh": "模糊来源",
+      "related_categories": ["D08"],
+      "description": "If a sentence opens with a community-belief formula, check whether an existing citation can identify the source.",
+      "contextual_conditions": [
+        "Look for an adjacent citation or named source.",
+        "If no source is present, mark the claim as unsourced rather than inventing a reference.",
+        "Do not rewrite an unsourced belief as a verified fact."
+      ],
+      "protection_conditions": [
+        "Existing citations must be preserved.",
+        "Do not fabricate authors, years, or DOIs."
+      ],
+      "positive_examples": [
+        "It is generally believed that the two constructs are related."
+      ],
+      "negative_examples": [
+        "Prior interview studies have reported that participants treated delay as a fairness cue (Chen, 2021)."
+      ],
+      "recommended_actions": ["attribute_if_source_exists", "review", "retain"],
+      "severity_guidance": "Unsourced community belief: Moderate. Unsourced belief used as established fact: High."
+    },
+    {
+      "rule_id": "C09",
+      "name": "Consecutive concessions",
+      "name_zh": "连续让步",
+      "related_categories": ["D07"],
+      "description": "If a paragraph uses several concession sentences in sequence, check whether they perform distinct logical functions.",
+      "contextual_conditions": [
+        "Count consecutive concession sentences, not isolated although.",
+        "Keep concessions that introduce different real limitations or counter-evidence."
+      ],
+      "protection_conditions": [
+        "A concession that states a real sample or design limit is protected."
+      ],
+      "positive_examples": [
+        "Admittedly, the pattern may hold. Although it is possible that other factors matter, it could be argued that the association remains."
+      ],
+      "negative_examples": [
+        "Although the sample was relatively small, the study provides evidence relevant to the target population."
+      ],
+      "recommended_actions": ["simplify", "retain", "review"],
+      "severity_guidance": "Consecutive empty concessions: Moderate to High. One substantive concession: Protected."
+    },
+    {
+      "rule_id": "C10",
+      "name": "Defensive-expression density",
+      "name_zh": "防御性表达密度",
+      "related_categories": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09"],
+      "description": "Count candidate defensive expressions per paragraph, then interpret density with paragraph length, academic function, and repetition.",
+      "contextual_conditions": [
+        "Record candidate count and paragraph length.",
+        "High density is not automatically a problem.",
+        "A methods paragraph with several necessary qualifications may have high density and still be Protected."
+      ],
+      "protection_conditions": [
+        "Do not raise document risk from density alone when the hits are statistical, design, or limitation qualifications."
+      ],
+      "positive_examples": [
+        "A short discussion paragraph contains four empty disclaimer frames and two stacked hedges."
+      ],
+      "negative_examples": [
+        "A methods paragraph states the cross-sectional design, the present sample, and the confidence interval."
+      ],
+      "recommended_actions": ["review", "retain"],
+      "severity_guidance": "Use density as a supporting signal only. Do not assign Critical from hit count alone."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholarlyops.local/defensive-writing-audit/annotation.schema.json",
+  "title": "DefensiveWritingHumanAnnotation",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "language",
+    "manuscript_section",
+    "original_text",
+    "sentence_id",
+    "paragraph_id",
+    "category",
+    "defensive_status",
+    "academic_function",
+    "protection_status",
+    "recommended_action",
+    "reviewer_notes",
+    "annotator_id"
+  ],
+  "properties": {
+    "sample_id": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "enum": ["en", "zh", "mixed"]},
+    "manuscript_section": {"type": "string"},
+    "original_text": {"type": "string"},
+    "sentence_id": {"type": "string"},
+    "paragraph_id": {"type": "string"},
+    "category": {"type": "string"},
+    "defensive_status": {
+      "type": "string",
+      "enum": ["DEFENSIVE", "NON_DEFENSIVE", "PROTECTED", "UNCERTAIN"]
+    },
+    "academic_function": {"type": "string"},
+    "protection_status": {"type": "string"},
+    "recommended_action": {"type": "string"},
+    "reviewer_notes": {"type": "string"},
+    "annotator_id": {"type": "string"},
+    "arbitration_status": {
+      "type": "string",
+      "enum": ["not_needed", "pending", "resolved"]
+    }
+  },
+  "additionalProperties": true
+}

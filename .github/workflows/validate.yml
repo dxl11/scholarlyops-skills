@@ -29,5 +29,8 @@ jobs:
       - name: manuscript-audit script tests
         run: python -m unittest discover -s .agents/skills/manuscript-audit/tests -v
 
+      - name: defensive-writing-audit script tests
+        run: python -m unittest discover -s .agents/skills/defensive-writing-audit/tests -v
+
       - name: Local manuscript-audit evals (deterministic only)
         run: python tools/run_evals.py

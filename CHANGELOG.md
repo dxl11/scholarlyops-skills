@@ -8,6 +8,8 @@
 
 ### Added
 
+- 新 Skill（Draft）：`defensive-writing-audit` — 防御性写作审计。识别不必要防御措辞，保护科学谨慎与证据强度；含分层检测、保守修改、规则级验证与 Skill 内合成夹具。合成指标不得宣传为真实稿件准确率。
+- `defensive-writing-audit` V1.1 加固：D07/D09 不自动修改、C02 按命题范围判断、保护词库补局限变体、Verify 无模型时标记 `NOT_VERIFIED`、Reviewer Response CLI 与 Markdown 报告、人工标注规范。真实标注指标尚未计算。
 - 新 Skill（Draft）：`literature-search` — 文献检索策略规划（Stage 1–7、Strategy Only / Search Assisted、分库检索式参考、10 个合成评测案例）。
 - ScholarlyOps 项目初始化：品牌元数据 `project.json`、中英文 README。
 - 文档：安装与架构（中/英）、产品规格、路线图、开放问题、贡献与安全说明。

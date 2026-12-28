@@ -9,7 +9,7 @@
 **验收**：
 
 - [x] 文档路径与目录一致，无虚假功能说明
-- [x] Skill 均有有效 `SKILL.md`（现含 `literature-search`，共五个 Draft）
+- [x] Skill 均有有效 `SKILL.md`（现含 `literature-search` 与 `defensive-writing-audit`，共六个 Draft）
 - [x] 验证工具可运行
 - [ ] 维护者确认正式 GitHub 远程地址
 - [ ] 维护者确认许可证并添加 `LICENSE`
@@ -60,6 +60,8 @@
 - [ ] 至少一次真实数据库执行演示（Mode B）并公开限制
 
 ## Phase 6 — 其他拓展能力（规划）
+
+- [x] `defensive-writing-audit` Draft 已加入仓库；Skill 内合成夹具可回归。真实稿件验证仍待完成。
 
 文献内容核验、科研绘图、统计报告检查、期刊规范、知识管理、汇报材料、跨 Agent 兼容实测。**未实现即不算完成。**
 

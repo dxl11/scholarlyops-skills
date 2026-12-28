@@ -9,7 +9,7 @@
 仓库：[`https://github.com/dxl11/scholarlyops-skills`](https://github.com/dxl11/scholarlyops-skills)  
 权威源码（单一来源）：`.agents/skills/<skill-name>/`（含 `SKILL.md`、`references/`、`scripts/`、`examples/` 等）
 
-五个 Skills：`research-context` · `literature-search` · `evidence-writing` · `manuscript-audit` · `review-response`（均为 **Draft**）
+六个 Skills：`research-context` · `literature-search` · `evidence-writing` · `manuscript-audit` · `review-response` · `defensive-writing-audit`（均为 **Draft**）
 
 ---
 
@@ -25,12 +25,13 @@
 仓库：https://github.com/dxl11/scholarlyops-skills
 权威路径：.agents/skills/
 
-五个 Skills（请先列出并让我选择全部或指定若干）：
+六个 Skills（请先列出并让我选择全部或指定若干）：
 1. research-context
 2. literature-search
 3. evidence-writing
 4. manuscript-audit
 5. review-response
+6. defensive-writing-audit
 
 要求：
 1. 识别当前 Agent 名称与操作系统（Windows / macOS / Linux）。
@@ -47,7 +48,7 @@
 
 | 步骤 | 说明 |
 |------|------|
-| 列清单 | 展示 5 个 Skill，确认「全部」或子集 |
+| 列清单 | 展示 6 个 Skill，确认「全部」或子集 |
 | 选路径 | 按下方「各 Agent 已核实路径」选择 |
 | 防覆盖 | 目标已存在 → 询问后再决定跳过/备份/覆盖 |
 | 核实 | 报告落盘路径；提醒用户重启或重新打开会话后再测加载 |
@@ -179,10 +180,11 @@ ls -la ~/.agents/skills ~/.cursor/skills ~/.claude/skills ~/.codex/skills 2>/dev
 | 装进了当前项目而不是全局 | 重新用 `--global` 或复制到用户级目录；项目级仅可选 |
 | 同名 Skill 已存在 | 先备份再覆盖；Codex `$skill-installer` 默认遇已存在会中止 |
 | 权限不足 | 勿用管理员盲目提权；检查主目录写权限；改用用户可写路径 |
-| CLI 拉取不到 5 个 Skill | 确认 GitHub 已包含最新提交；或 `npx skills add . --list` 在本地克隆上验证 |
+| CLI 拉取不到当前 Skill 清单 | 确认 GitHub 已包含最新提交；或 `npx skills add . --list` 在本地克隆上验证 |
 | 更新 | `npx skills update --global`；或让 Agent 按防覆盖规则重新同步 |
 | 卸载 | `npx skills remove …`；或手动删除对应用户级 Skill 文件夹（先确认路径） |
 | manuscript-audit 脚本 | 需 Python 3.10+；在**安装目录**下运行 `scripts/` |
+| defensive-writing-audit 脚本 | 需 Python 3.10+；在**安装目录**下运行 `scripts/` |
 | 安全 | 不把密钥写入 Skill 文件；不运行来路不明的安装脚本；`npx`/`git` 仅指向你信任的仓库 |
 
 ---
@@ -204,6 +206,7 @@ python tools/validate_skills.py
 | 项目 | 状态 |
 |------|------|
 | 本地 `.agents/skills/` 含 5 个 Skill；`npx skills add . --list` | 维护环境曾验证 |
+| 本地新增 `defensive-writing-audit` 后的 CLI 再发现 | **本阶段未重测** |
 | Cursor 全局落盘（CLI `--copy`） | 此前对 `manuscript-audit` 验证过；非本阶段重测 |
 | Cursor IDE `/` 加载 | **待用户** smoke-test |
 | Codex `$skill-installer` + 本仓库 URL | **文档已核对**；**本环境未实测** |

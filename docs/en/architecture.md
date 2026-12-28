@@ -4,7 +4,7 @@ English | [简体中文](../zh-CN/architecture.md)
 
 ## 1. Goals and non-goals
 
-**Goals**: Evidence-grounded, installable, testable agent skills for research material structuring, literature search strategy planning, evidence-constrained writing, manuscript audit, and review response.
+**Goals**: Evidence-grounded, installable, testable agent skills for research material structuring, literature search strategy planning, evidence-constrained writing, manuscript audit, defensive-writing audit, and review response.
 
 **Non-goals**: Replacing scientific judgment; unsupervised auto-publication; fabricating results; republishing third-party skill repos as original work.
 
@@ -20,6 +20,7 @@ See [Product Spec](../PRODUCT_SPEC.md). Core scenarios: pre-submission self-chec
 | `literature-search` | User needs keywords, database choice, or database-specific queries / strategy iteration | User demands fabricated hit counts, or only wants prose polish of an existing review |
 | `evidence-writing` | Draft/rewrite under known evidence | User asks to invent data for significance |
 | `manuscript-audit` | Cross-section consistency / evidence risks | User wants unrelated new sections only |
+| `defensive-writing-audit` | Unnecessary defensive writing; edits that keep scientific meaning | User wants citation verification, statistical re-analysis, or AI-generation detection |
 | `review-response` | Handling reviewer comments | No reviewer comments provided |
 
 ## 4. Shared norms vs standalone skills
@@ -35,6 +36,8 @@ Contracts are defined in each `SKILL.md`. Shared rules: declare limits; degrade 
 ## 6. Programmatic vs semantic checks
 
 `manuscript-audit` routes determinate numeric/unit mismatches to `scripts/` when possible. Causality shifts and citation support need model judgment with loci and rationale—never mark unsupported guesses as confirmed errors.
+
+`defensive-writing-audit` scripts emit candidates, protection flags, heuristic context judgments, and traceable suggestions. Keyword hits are not final academic judgments. If model semantic judgment was not run, the report must say so. Scientific caution, statistical qualifications, causal boundaries, and genuine limitations must be kept.
 
 ## 7. Layout
 
@@ -73,7 +76,7 @@ See [installation.md](installation.md).
 
 ## 12. Status
 
-**Done**: docs skeleton; five Draft skills (including `literature-search`); manuscript-audit demos; literature-search synthetic cases; validator/CI; verified `npx skills` discovery and Cursor global on-disk install.
+**Done**: docs skeleton; six Draft skills (including `literature-search` and `defensive-writing-audit`); manuscript-audit demos; literature-search synthetic cases; defensive-writing-audit skill-local synthetic fixtures; validator/CI; verified `npx skills` discovery and Cursor global on-disk install. CLI rediscovery of the sixth skill was not re-run in this phase.
 
 **Planned**: Phases 3–6 in [ROADMAP.md](../ROADMAP.md).
 

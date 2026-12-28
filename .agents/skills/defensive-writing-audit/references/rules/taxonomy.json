@@ -1,0 +1,823 @@
+{
+  "skill": "defensive-writing-audit",
+  "version": "0.2.0-draft",
+  "spec_status": "phase3_detailed",
+  "decision_policy": "Lexicon hits are candidates only. A finding may be revised only after sentence and paragraph context, protection checks, and academic-function review. Isolated tokens listed in not_banned_single_tokens must never be treated as banned words.",
+  "not_banned_single_tokens": [
+    "may",
+    "might",
+    "could",
+    "would",
+    "should",
+    "suggest",
+    "indicate",
+    "appear",
+    "seem",
+    "potentially",
+    "possible",
+    "perhaps",
+    "however",
+    "although",
+    "nevertheless",
+    "admittedly",
+    "preliminary",
+    "limited",
+    "cautious",
+    "modest"
+  ],
+  "not_banned_single_tokens_zh": [
+    "可能",
+    "或许",
+    "也许",
+    "提示",
+    "表明",
+    "似乎",
+    "然而",
+    "但是",
+    "尽管",
+    "虽然",
+    "初步",
+    "有限",
+    "谨慎",
+    "一定"
+  ],
+  "required_category_fields": [
+    "category_id",
+    "category_name",
+    "definition",
+    "english_expressions",
+    "chinese_expressions",
+    "positive_examples",
+    "negative_examples",
+    "contextual_conditions",
+    "protection_conditions",
+    "recommended_actions",
+    "severity_guidance"
+  ],
+  "categories": [
+    {
+      "category_id": "D01",
+      "category_name": "Unnecessary Disclaimers",
+      "category_name_zh": "不必要的免责声明",
+      "definition": "The author alerts the reader that a point deserves attention, but the alert adds no new information beyond the following ordinary fact, result, or argument.",
+      "english_expressions": [
+        "It is important to note that",
+        "It should be noted that",
+        "It is worth noting that",
+        "It is worth mentioning that",
+        "It is important to mention that",
+        "It should be emphasized that",
+        "It is important to emphasize that",
+        "It is necessary to point out that",
+        "It should be pointed out that",
+        "It is relevant to mention that",
+        "It is essential to recognize that",
+        "It is important to recognize that",
+        "It is worth highlighting that",
+        "It should be highlighted that",
+        "It is noteworthy to mention that",
+        "It is useful to note that",
+        "It is significant to note that",
+        "It is necessary to acknowledge that",
+        "It is important to acknowledge that",
+        "It is worth acknowledging that"
+      ],
+      "chinese_expressions": [
+        "值得注意的是",
+        "需要指出的是",
+        "必须指出的是",
+        "有必要指出的是",
+        "需要强调的是",
+        "值得强调的是",
+        "不可忽视的是",
+        "应当注意的是",
+        "值得一提的是",
+        "需要特别说明的是",
+        "有必要强调的是",
+        "必须强调的是",
+        "值得特别关注的是"
+      ],
+      "positive_examples": [
+        {
+          "language": "en",
+          "text": "It is important to note that the proposed model achieved higher accuracy than the baseline model.",
+          "expected_action": "delete_frame",
+          "revised_example": "The proposed model achieved higher accuracy than the baseline model."
+        },
+        {
+          "language": "zh",
+          "text": "值得注意的是，所提模型的准确率高于基线模型。",
+          "expected_action": "delete_frame",
+          "revised_example": "所提模型的准确率高于基线模型。"
+        }
+      ],
+      "negative_examples": [
+        {
+          "language": "en",
+          "text": "It is important to note that the reported accuracy was calculated using the validation set rather than the independent test set.",
+          "expected_action": "retain_or_rephrase_without_losing_method_detail",
+          "reason": "The clause carries methodological information that affects interpretation."
+        },
+        {
+          "language": "zh",
+          "text": "需要特别说明的是，文中准确率来自验证集，而不是独立测试集。",
+          "expected_action": "retain_or_rephrase_without_losing_method_detail",
+          "reason": "该说明影响读者对结果口径的理解。"
+        }
+      ],
+      "contextual_conditions": [
+        "Inspect the clause after the disclaimer, not the frame alone.",
+        "If the following content is an ordinary result or argument and deletion does not change meaning, the frame is a revision candidate.",
+        "If the same disclaimer frame is repeated in one paragraph without new information, raise repetition risk under C01.",
+        "Do not revise solely because a D01 phrase is present."
+      ],
+      "protection_conditions": [
+        "Retain the sentence if the following clause states a measurement set, exclusion rule, statistical caveat, or other interpretation-changing detail.",
+        "A rewritten sentence may drop the frame only if the protected detail remains."
+      ],
+      "recommended_actions": [
+        "delete_frame",
+        "retain",
+        "review"
+      ],
+      "severity_guidance": {
+        "isolated_empty_frame": "Low to Moderate",
+        "repeated_empty_frames": "Moderate to High",
+        "methodologically_informative_clause": "Protected or Very Low"
+      }
+    },
+    {
+      "category_id": "D02",
+      "category_name": "Excessive Uncertainty",
+      "category_name_zh": "过度不确定性",
+      "definition": "Multiple uncertainty markers are stacked without sufficient reason, making a claim unnecessarily vague. Combinations are the detection target, not isolated may, might, or could.",
+      "english_expressions": [
+        "may potentially",
+        "might possibly",
+        "could potentially",
+        "may possibly",
+        "might perhaps",
+        "could perhaps",
+        "may be able to",
+        "might be able to",
+        "it is possible that",
+        "it may be possible that",
+        "it might be possible that",
+        "there is a possibility that",
+        "there may be a possibility that",
+        "it could perhaps be argued that",
+        "it might be suggested that",
+        "it may be hypothesized that",
+        "it is conceivable that",
+        "it is plausible that",
+        "perhaps potentially",
+        "potentially possible"
+      ],
+      "chinese_expressions": [
+        "可能有可能",
+        "或许可能",
+        "也许可能",
+        "可能在一定程度上",
+        "在某种程度上可能",
+        "不排除存在一定可能性",
+        "可能在某种程度上具有",
+        "或许可以认为",
+        "可能在一定程度上说明"
+      ],
+      "positive_examples": [
+        {
+          "language": "en",
+          "text": "The findings may potentially indicate that the intervention could possibly improve learning outcomes.",
+          "expected_action": "simplify",
+          "revised_example": "The findings suggest that the intervention may improve learning outcomes."
+        },
+        {
+          "language": "zh",
+          "text": "研究结果可能有可能说明该干预或许能够改善学习结果。",
+          "expected_action": "simplify",
+          "revised_example": "研究结果提示，该干预可能改善学习结果。"
+        }
+      ],
+      "negative_examples": [
+        {
+          "language": "en",
+          "text": "The findings may suggest an association between the two variables, although causal relationships cannot be established.",
+          "expected_action": "retain",
+          "reason": "A single hedge plus an explicit causal boundary is scientifically appropriate."
+        },
+        {
+          "language": "zh",
+          "text": "研究结果提示两变量之间可能存在关联，但尚不能建立因果关系。",
+          "expected_action": "retain",
+          "reason": "保留可能性与因果边界，不得改成已经证实。"
+        }
+      ],
+      "contextual_conditions": [
+        "Flag stacked hedges, not a single modal.",
+        "A simplified revision must keep the original evidence strength.",
+        "If the design supports only association, do not replace suggest with demonstrate or establish.",
+        "Check C02 only when two or more hedges modify the same proposition. Do not treat coordinated claims with separate modals as stacked uncertainty."
+      ],
+      "protection_conditions": [
+        "Preserve legitimate epistemic uncertainty.",
+        "Preserve statistical uncertainty and causal-inference limits.",
+        "Do not delete may, might, or could when they are the only remaining qualifier of an unsupported stronger claim."
+      ],
+      "recommended_actions": [
+        "simplify",
+        "retain",
+        "review"
+      ],
+      "severity_guidance": {
+        "single_legitimate_hedge": "Very Low or Protected",
+        "two_stacked_hedges": "Moderate",
+        "three_or_more_stacked_hedges": "High"
+      }
+    },
+    {
+      "category_id": "D03",
+      "category_name": "Pre-emptive Justification",
+      "category_name_zh": "预防性辩解",
+      "definition": "The author anticipates an unstated objection and explains what the study does not claim, without performing a necessary conceptual or methodological distinction.",
+      "english_expressions": [
+        "We do not intend to suggest that",
+        "We do not claim that",
+        "This study does not attempt to",
+        "This paper does not seek to",
+        "We are not suggesting that",
+        "It is not our intention to",
+        "This should not be interpreted as",
+        "This is not intended to imply that",
+        "We do not wish to imply that",
+        "We are not claiming that",
+        "It should not be taken to mean that",
+        "This does not necessarily mean that",
+        "We acknowledge that this may not",
+        "We recognize that this approach may not",
+        "We do not assume that",
+        "We make no claim that",
+        "It would be inappropriate to conclude that"
+      ],
+      "chinese_expressions": [
+        "本研究并不是要证明",
+        "本文并不试图说明",
+        "本文并不试图证明",
+        "我们并不意味着",
+        "我们并不声称",
+        "这并不意味着",
+        "需要明确的是，本研究并未",
+        "本研究无意于",
+        "本文不打算讨论",
+        "我们并非认为",
+        "不应将此理解为",
+        "本文并不主张",
+        "需要强调，本研究并没有"
+      ],
+      "positive_examples": [
+        {
+          "language": "en",
+          "text": "We do not claim that this study answers every possible question in this field.",
+          "expected_action": "delete_or_review",
+          "revised_example": ""
+        },
+        {
+          "language": "zh",
+          "text": "我们并不声称本研究已经回答该领域的所有问题。",
+          "expected_action": "delete_or_review",
+          "revised_example": ""
+        }
+      ],
+      "negative_examples": [
+        {
+          "language": "en",
+          "text": "This finding should not be interpreted as evidence of causality because the study used a cross-sectional design.",
+          "expected_action": "retain",
+          "reason": "The sentence states a necessary causal-inference boundary tied to design."
+        },
+        {
+          "language": "zh",
+          "text": "不应将此理解为因果关系的证据，因为本研究采用横断面设计。",
+          "expected_action": "retain",
+          "reason": "这是由研究设计决定的必要限定。"
+        }
+      ],
+      "contextual_conditions": [
+        "Check whether the sentence distinguishes concepts, inference type, or design limits.",
+        "If the remainder only denies an extreme claim that no reader would reasonably take from the manuscript, treat it as a revision candidate.",
+        "Apply C04 when a sentence opens with a non-claim formula.",
+        "Chinese items such as 本文不打算讨论 may also belong to D06; assign the category by function, not by literal overlap."
+      ],
+      "protection_conditions": [
+        "Retain causal, statistical, or design qualifications.",
+        "Retain a distinction that prevents a stronger reading than the evidence supports."
+      ],
+      "recommended_actions": [
+        "delete",
+        "retain",
+        "review"
+      ],
+      "severity_guidance": {
+        "empty_non_claim": "Moderate",
+        "necessary_inference_boundary": "Protected",
+        "repeated_empty_non_claims": "High"
+      }
+    },
+    {
+      "category_id": "D04",
+      "category_name": "Self-Undermining Language",
+      "category_name_zh": "自我削弱表达",
+      "definition": "Unnecessary humility or self-belittling that weakens the presentation of results. Genuine exploratory status or real limitations must not be removed.",
+      "english_expressions": [
+        "merely",
+        "only a preliminary attempt",
+        "just an initial exploration",
+        "a modest contribution",
+        "a limited attempt",
+        "a relatively small contribution",
+        "not particularly significant",
+        "somewhat limited",
+        "rather preliminary",
+        "only provides a basic understanding",
+        "merely offers insights",
+        "just provides an indication",
+        "a relatively weak contribution",
+        "not sufficiently comprehensive",
+        "far from comprehensive",
+        "a very limited contribution",
+        "a small step toward understanding",
+        "only partially addresses",
+        "a tentative contribution",
+        "a relatively modest effort"
+      ],
+      "chinese_expressions": [
+        "仅仅提供了一些初步认识",
+        "只是一次初步尝试",
+        "贡献相对有限",
+        "仅能提供有限参考",
+        "只是提供了一定启示",
+        "研究价值相对有限",
+        "只能在一定程度上",
+        "仅仅进行了初步探索",
+        "还远远不够全面",
+        "只是对问题进行了简单讨论"
+      ],
+      "positive_examples": [
+        {
+          "language": "en",
+          "text": "This paper merely offers some insights and is only a preliminary attempt.",
+          "expected_action": "simplify",
+          "revised_example": "This paper provides an initial analysis of the question."
+        },
+        {
+          "language": "zh",
+          "text": "本文仅仅提供了一些初步认识，研究价值相对有限。",
+          "expected_action": "simplify",
+          "revised_example": "本文给出了对该问题的初步分析。"
+        }
+      ],
+      "negative_examples": [
+        {
+          "language": "en",
+          "text": "This study provides a preliminary assessment of the intervention.",
+          "expected_action": "retain",
+          "reason": "If the study is exploratory, preliminary is a design qualifier, not empty humility."
+        },
+        {
+          "language": "zh",
+          "text": "本研究对该干预作了初步评估。",
+          "expected_action": "retain",
+          "reason": "若研究本身是探索性评估，不得改成确定性评估。"
+        }
+      ],
+      "contextual_conditions": [
+        "Distinguish rhetorical self-belittling from an accurate description of study stage.",
+        "Do not upgrade preliminary assessment to definitive assessment.",
+        "The token merely is a candidate only; contrastive uses such as not merely X but Y are not automatic D04 findings.",
+        "If D01 and D04 co-occur, also record C03."
+      ],
+      "protection_conditions": [
+        "Retain exploratory, pilot, or preliminary labels when they match the design.",
+        "Retain real limitations such as limited sample size."
+      ],
+      "recommended_actions": [
+        "simplify",
+        "retain",
+        "review"
+      ],
+      "severity_guidance": {
+        "accurate_exploratory_label": "Protected",
+        "stacked_humility_without_new_limit": "Moderate to High",
+        "contribution_plus_self_belittling": "High if combined with D09"
+      }
+    },
+    {
+      "category_id": "D05",
+      "category_name": "Repeated Limitation Statements",
+      "category_name_zh": "重复强调研究局限",
+      "definition": "The same limitation is restated in different wording without new limiting information. Distinct limitation types must not be merged.",
+      "english_expressions": [
+        "It is important to acknowledge the limitations of this study",
+        "Several limitations should be acknowledged",
+        "This study has certain limitations",
+        "The present study is subject to several limitations",
+        "Some limitations must be considered",
+        "The limitations of this study should be taken into account",
+        "It is necessary to recognize the limitations",
+        "These findings should be interpreted cautiously",
+        "Caution should be exercised when interpreting",
+        "The results should be considered in light of the limitations",
+        "The findings must be interpreted within the study's limitations",
+        "We acknowledge that this study has limitations",
+        "It should be recognized that this study is limited by"
+      ],
+      "chinese_expressions": [
+        "本研究存在一定局限性",
+        "需要承认本研究的局限",
+        "必须考虑本研究的不足",
+        "解释结果时需要保持谨慎",
+        "研究结果应结合局限性进行理解",
+        "本研究仍存在一些不足",
+        "需要充分认识到研究的局限",
+        "本研究的结论应谨慎解读"
+      ],
+      "positive_examples": [
+        {
+          "language": "en",
+          "text": "This study has certain limitations. These findings should be interpreted cautiously. The results should be considered in light of the limitations.",
+          "expected_action": "merge",
+          "revised_example": "These findings should be interpreted in light of the study limitations described below."
+        },
+        {
+          "language": "zh",
+          "text": "本研究存在一定局限性。解释结果时需要保持谨慎。本研究的结论应谨慎解读。",
+          "expected_action": "merge",
+          "revised_example": "解释下述研究结果时，应同时考虑本节列出的具体局限。"
+        }
+      ],
+      "negative_examples": [
+        {
+          "language": "en",
+          "text": "The sample was small, the outcome was self-reported, and follow-up lasted only eight weeks.",
+          "expected_action": "retain",
+          "reason": "These are three distinct limitations and must not be collapsed into a generic caution sentence."
+        },
+        {
+          "language": "zh",
+          "text": "样本量较小，结局为自报数据，随访仅八周。",
+          "expected_action": "retain",
+          "reason": "三类局限信息不同，不能因为都属于局限就合并删除。"
+        }
+      ],
+      "contextual_conditions": [
+        "D05 requires paragraph-level or document-level comparison whenever the full text is available.",
+        "A first clear limitations heading or topic sentence may be retained.",
+        "Later generic caution sentences are candidates only if they add no new limitation.",
+        "If only an excerpt is provided, mark document-level repetition as unverified.",
+        "Apply C05 when the same limitation content appears in multiple locations."
+      ],
+      "protection_conditions": [
+        "Do not delete limited sample size, sampling bias, measurement error, residual confounding, missing data, or limited generalizability.",
+        "Do not treat every limitation sentence as redundant."
+      ],
+      "recommended_actions": [
+        "merge",
+        "retain",
+        "review"
+      ],
+      "severity_guidance": {
+        "first_specific_limitation": "Protected or Very Low",
+        "generic_repeat_without_new_content": "Moderate",
+        "repeated_generic_caution_across_sections": "High"
+      }
+    },
+    {
+      "category_id": "D06",
+      "category_name": "Over-Explaining Scope",
+      "category_name_zh": "过度解释研究范围",
+      "definition": "The author repeatedly explains topics that were not studied, beyond one clear scope definition.",
+      "english_expressions": [
+        "It is beyond the scope of this study",
+        "This study does not cover",
+        "This paper does not address",
+        "We do not examine",
+        "We do not investigate",
+        "The present study is not concerned with",
+        "This research does not attempt to cover",
+        "It is not within the scope of this paper",
+        "This issue is not addressed here",
+        "This aspect is outside the scope",
+        "A detailed investigation is beyond the scope",
+        "We leave this question for future research",
+        "This study focuses exclusively on",
+        "The analysis is restricted to"
+      ],
+      "chinese_expressions": [
+        "超出了本研究的范围",
+        "不属于本研究的讨论范围",
+        "本文不涉及",
+        "本研究并未考察",
+        "本文不打算讨论",
+        "该问题不在本文研究范围内",
+        "本研究仅关注",
+        "本文不涉及这一方面",
+        "相关问题留待未来研究",
+        "对这一问题的深入讨论超出本文范围"
+      ],
+      "positive_examples": [
+        {
+          "language": "en",
+          "text": "It is beyond the scope of this study to discuss classroom policy. This paper does not address teacher training. We leave this question for future research.",
+          "expected_action": "merge",
+          "revised_example": "This study examines student outcomes and does not evaluate classroom policy or teacher training."
+        },
+        {
+          "language": "zh",
+          "text": "课堂政策超出了本研究的范围。本文不涉及教师培训。相关问题留待未来研究。",
+          "expected_action": "merge",
+          "revised_example": "本研究考察学生结果，不评估课堂政策或教师培训。"
+        }
+      ],
+      "negative_examples": [
+        {
+          "language": "en",
+          "text": "The analysis is restricted to adults aged 18-65 years in the present sample.",
+          "expected_action": "retain",
+          "reason": "This is a necessary population and sample boundary."
+        },
+        {
+          "language": "zh",
+          "text": "本分析仅限于当前样本中 18 至 65 岁的成年人。",
+          "expected_action": "retain",
+          "reason": "这是必要的人群与样本范围限定。"
+        }
+      ],
+      "contextual_conditions": [
+        "Keep one clear scope definition, usually in the Introduction or Methods.",
+        "Later apologies for unstudied topics are candidates if they add no new boundary.",
+        "Apply C06 when Introduction already defined scope and later sections repeat unstudied topics.",
+        "This study focuses exclusively on and The analysis is restricted to often state necessary scope; do not delete them by default."
+      ],
+      "protection_conditions": [
+        "Retain population, setting, time-window, and experimental-condition restrictions.",
+        "Do not broaden the claimed scope while removing a defensive frame."
+      ],
+      "recommended_actions": [
+        "retain_once",
+        "merge",
+        "review"
+      ],
+      "severity_guidance": {
+        "single_scope_definition": "Protected or Very Low",
+        "repeated_out_of_scope_apologies": "Moderate to High"
+      }
+    },
+    {
+      "category_id": "D07",
+      "category_name": "Excessive Concessions and Hedging",
+      "category_name_zh": "过度让步与缓和",
+      "definition": "Stacked concessions and hedges make the argument hesitant. A concession that carries a real logical relation must be kept.",
+      "english_expressions": [
+        "While it may be true that",
+        "Although it is possible that",
+        "It should nevertheless be acknowledged that",
+        "Admittedly",
+        "To some extent",
+        "In some respects",
+        "In certain circumstances",
+        "It is worth considering that",
+        "One might argue that",
+        "It could be argued that",
+        "It may also be the case that",
+        "It should not be overlooked that",
+        "It is nevertheless possible that",
+        "Despite the possibility that",
+        "Notwithstanding the fact that",
+        "It is important to recognize that",
+        "It is also worth mentioning that"
+      ],
+      "chinese_expressions": [
+        "尽管在某种程度上",
+        "虽然不能完全排除",
+        "不可否认的是",
+        "从某种意义上来说",
+        "在一定程度上可以认为",
+        "尽管如此，仍然需要指出",
+        "也不能忽视的是",
+        "另一方面，也可能存在",
+        "尽管这一点可能成立",
+        "但仍然有必要强调"
+      ],
+      "positive_examples": [
+        {
+          "language": "en",
+          "text": "Admittedly, to some extent, it could be argued that the pattern is in some respects consistent with prior reports.",
+          "expected_action": "review",
+          "revised_example": "The pattern may be consistent with prior reports."
+        },
+        {
+          "language": "zh",
+          "text": "不可否认的是，从某种意义上来说，在一定程度上可以认为该模式与既有报告相符。",
+          "expected_action": "review",
+          "revised_example": "该模式可能与既有报告相符。"
+        }
+      ],
+      "negative_examples": [
+        {
+          "language": "en",
+          "text": "Although the sample was relatively small, the study provides evidence relevant to the target population.",
+          "expected_action": "retain",
+          "reason": "The concession states a real limitation and the main clause remains bounded."
+        },
+        {
+          "language": "zh",
+          "text": "虽然样本相对较小，但本研究仍提供了与目标人群相关的证据。",
+          "expected_action": "retain",
+          "reason": "让步内容是真实局限，且与主结论有实质关系。"
+        }
+      ],
+      "contextual_conditions": [
+        "Do not delete although, however, or nevertheless solely because they appear.",
+        "Keep a concession when it introduces a real counter-consideration or limitation.",
+        "Apply C09 when a paragraph contains consecutive concession sentences.",
+        "If the concession and the main clause can be stated directly without losing the logical relation, simplification may be suggested for author review.",
+        "D07 findings must not be auto-applied from the category label alone.",
+        "A suggested D07 revision is allowed only when unnecessary rhetorical redundancy is identified and the revision does not change the claim, evidence strength, causality, or necessary qualifications."
+      ],
+      "protection_conditions": [
+        "Retain concessions that encode sample, design, or evidence limits.",
+        "Do not convert a bounded claim into an unqualified claim."
+      ],
+      "recommended_actions": [
+        "review",
+        "retain"
+      ],
+      "severity_guidance": {
+        "single_substantive_concession": "Protected or Very Low",
+        "stacked_empty_concessions": "Moderate to High"
+      }
+    },
+    {
+      "category_id": "D08",
+      "category_name": "Responsibility Avoidance",
+      "category_name_zh": "模糊责任与回避表达",
+      "definition": "Vague agents or impersonal formulas hide whether a claim comes from the present results, cited literature, or an unspecified community.",
+      "english_expressions": [
+        "It is generally believed that",
+        "It is widely assumed that",
+        "It is often suggested that",
+        "It has sometimes been argued that",
+        "It is commonly thought that",
+        "It could be said that",
+        "It might be considered that",
+        "It is possible to suggest that",
+        "There are reasons to believe that",
+        "It seems reasonable to assume that",
+        "It is generally recognized that",
+        "It is often considered that",
+        "Some may argue that",
+        "It has been suggested by some researchers that"
+      ],
+      "chinese_expressions": [
+        "通常认为",
+        "普遍认为",
+        "有观点认为",
+        "有人认为",
+        "一般来说",
+        "可以认为",
+        "可能有人会认为",
+        "有理由相信",
+        "通常被认为",
+        "研究者普遍认为"
+      ],
+      "positive_examples": [
+        {
+          "language": "en",
+          "text": "It is generally believed that the two constructs are related.",
+          "expected_action": "review",
+          "revised_example": "If a citation is already present, attribute the claim to that source; otherwise mark the source as unspecified."
+        },
+        {
+          "language": "zh",
+          "text": "普遍认为这两个构念相关。",
+          "expected_action": "review",
+          "revised_example": "若原文已有文献，应改为该文献的归属陈述；若没有来源，标记为来源不明，不得补造引用。"
+        }
+      ],
+      "negative_examples": [
+        {
+          "language": "en",
+          "text": "Prior interview studies have reported that participants treated delay as a fairness cue (Chen, 2021).",
+          "expected_action": "retain",
+          "reason": "The source is already identified."
+        },
+        {
+          "language": "zh",
+          "text": "已有访谈研究指出，参与者把延迟视为公平线索（Chen, 2021）。",
+          "expected_action": "retain",
+          "reason": "来源已经明确，不属于模糊责任表达。"
+        }
+      ],
+      "contextual_conditions": [
+        "Ask whether the sentence reports this study's result, a cited finding, or an unspecified belief.",
+        "If an existing citation can identify the source, recommend attribution rather than deletion.",
+        "Never invent a citation or author name to repair vagueness.",
+        "Apply C08 to generally-believed or widely-assumed openers.",
+        "Chinese 一般来说 may be a discourse filler rather than a literature claim; judge by function."
+      ],
+      "protection_conditions": [
+        "Do not convert an unspecified belief into a verified fact.",
+        "Do not treat an author claim as a literature claim.",
+        "Preserve existing citations."
+      ],
+      "recommended_actions": [
+        "attribute_if_source_exists",
+        "review",
+        "retain"
+      ],
+      "severity_guidance": {
+        "sourced_claim": "Very Low",
+        "unsourced_community_belief": "Moderate",
+        "unsourced_belief_used_as_established_fact": "High"
+      }
+    },
+    {
+      "category_id": "D09",
+      "category_name": "Contribution Dilution",
+      "category_name_zh": "研究贡献削弱",
+      "definition": "Contribution or finding statements are weakened by stacked modest wording even when the manuscript already reports the corresponding result, method, or theoretical point.",
+      "english_expressions": [
+        "may offer some insights",
+        "might provide a useful perspective",
+        "could contribute to",
+        "may potentially contribute to",
+        "perhaps offers an understanding of",
+        "provides some possible implications",
+        "may be of some value",
+        "could be useful for understanding",
+        "might help to explain",
+        "may offer a modest contribution",
+        "could potentially inform",
+        "might provide a basis for",
+        "possibly advances our understanding"
+      ],
+      "chinese_expressions": [
+        "可能提供一定启示",
+        "或许有助于理解",
+        "可能在一定程度上促进",
+        "或许可以提供参考",
+        "可能具有一定价值",
+        "可能为未来研究提供帮助",
+        "可能有助于推动相关研究",
+        "或许能够丰富相关认识"
+      ],
+      "positive_examples": [
+        {
+          "language": "en",
+          "text": "This study may potentially contribute to and perhaps offers an understanding of the observed pattern.",
+          "expected_action": "review",
+          "revised_example": "This study may offer an interpretation of the observed pattern."
+        },
+        {
+          "language": "zh",
+          "text": "本研究可能在一定程度上促进并或许能够丰富对这一模式的认识。",
+          "expected_action": "review",
+          "revised_example": "本研究可能对该模式给出初步解释。"
+        }
+      ],
+      "negative_examples": [
+        {
+          "language": "en",
+          "text": "These results may inform later confirmatory trials.",
+          "expected_action": "retain",
+          "reason": "The sentence states potential future use, not an already achieved application effect."
+        },
+        {
+          "language": "zh",
+          "text": "这些结果可能为后续确证性试验提供参考。",
+          "expected_action": "retain",
+          "reason": "这里说的是潜在用途，不得改成已经实现的应用效果。"
+        }
+      ],
+      "contextual_conditions": [
+        "If the manuscript already reports the result or method, state that contribution directly.",
+        "Do not convert potential application value into claimed realized impact.",
+        "Apply C07 when a contribution sentence contains multiple weakeners.",
+        "Keep may when the contribution itself is prospective or untested.",
+        "D09 findings must not be auto-applied from the category label alone.",
+        "A suggested D09 revision is allowed only when unnecessary rhetorical redundancy is identified and the revision does not change the claim, evidence strength, causality, or necessary qualifications."
+      ],
+      "protection_conditions": [
+        "Do not upgrade association findings into demonstrated mechanisms.",
+        "Do not claim practical impact that the study did not measure."
+      ],
+      "recommended_actions": [
+        "review",
+        "retain"
+      ],
+      "severity_guidance": {
+        "prospective_application_hedge": "Protected or Low",
+        "stacked_weakeners_on_reported_contribution": "Moderate to High"
+      }
+    }
+  ]
+}

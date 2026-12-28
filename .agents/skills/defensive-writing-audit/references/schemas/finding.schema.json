@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholarlyops.local/defensive-writing-audit/finding.schema.json",
+  "title": "DefensiveWritingFinding",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "severity",
+    "score",
+    "original_text",
+    "matched_expression",
+    "context",
+    "explanation",
+    "academic_function",
+    "protection_status",
+    "recommendation",
+    "revised_text",
+    "confidence"
+  ],
+  "properties": {
+    "id": {"type": "string"},
+    "category": {"type": "string", "enum": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09"]},
+    "category_name": {"type": "string"},
+    "severity": {"type": "string", "enum": ["Very Low", "Low", "Moderate", "High", "Critical"]},
+    "score": {"type": "number", "minimum": 0, "maximum": 100},
+    "original_text": {"type": "string"},
+    "matched_expression": {"type": "string"},
+    "context": {"type": "string"},
+    "explanation": {"type": "string"},
+    "academic_function": {"type": "string"},
+    "protection_status": {"type": "string", "enum": ["Protected", "Unprotected", "Needs Review"]},
+    "recommendation": {"type": "string"},
+    "revised_text": {"type": ["string", "null"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "rule_ids": {"type": "array", "items": {"type": "string"}},
+    "sentence_index": {"type": ["integer", "null"]},
+    "paragraph_index": {"type": ["integer", "null"]}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,8 @@
+{
+  "dataset_type": "human_annotation",
+  "sample_count": 0,
+  "annotators_required": 2,
+  "arbitration_required_on_disagreement": true,
+  "honesty_note": "No licensed real-manuscript annotations are present. Real-world Precision, Recall, and F1 are not available.",
+  "samples": []
+}

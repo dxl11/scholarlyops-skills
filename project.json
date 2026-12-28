@@ -35,6 +35,7 @@
     "cursor_global_install_manuscript_audit": "pass_files_under_USERPROFILE/.agents/skills/manuscript-audit",
     "cursor_ide_slash_discovery": "pending_user_smoke_test",
     "claude_code_global_install": "pending",
-    "literature_search": "draft_added_local_docs_and_synthetic_evals"
+    "literature_search": "draft_added_local_docs_and_synthetic_evals",
+    "defensive_writing_audit": "draft_added_local_docs_and_skill_local_synthetic_fixtures_cli_rediscovery_not_reverified"
   }
 }

@@ -1,0 +1,77 @@
+{
+  "skill": "defensive-writing-audit",
+  "version": "0.2.0-draft",
+  "spec_status": "phase3_detailed",
+  "disclaimer": "Scores are initial engineering heuristics for writing review. They are not a validated psychometric scale, paper-quality score, integrity score, or AI-generation probability.",
+  "score_range": [0, 100],
+  "severity_bands": [
+    {"level": "Very Low", "min": 0, "max": 19, "meaning": "No obvious problem"},
+    {"level": "Low", "min": 20, "max": 39, "meaning": "Mild redundancy or hedging"},
+    {"level": "Moderate", "min": 40, "max": 59, "meaning": "Some defensive writing is present"},
+    {"level": "High", "min": 60, "max": 79, "meaning": "Directness of argument is clearly affected"},
+    {"level": "Critical", "min": 80, "max": 100, "meaning": "Multiple defensive patterns or obvious repetition"}
+  ],
+  "dimensions": [
+    {"id": "redundancy", "max": 20},
+    {"id": "uncertainty", "max": 20},
+    {"id": "self_undermining", "max": 20},
+    {"id": "repetition", "max": 15},
+    {"id": "evasion", "max": 15},
+    {"id": "information_redundancy", "max": 10}
+  ],
+  "formula": "score = redundancy + uncertainty + self_undermining + repetition + evasion + information_redundancy",
+  "protection_adjustment": {
+    "functions": [
+      "statistical_qualification",
+      "causal_inference_boundary",
+      "methodological_qualification",
+      "scope_qualification",
+      "evidence_provenance",
+      "genuine_limitation"
+    ],
+    "action": "Lower the risk score and mark Protected when appropriate.",
+    "context_judgment": "Protection reduces rhetorical risk; it does not authorize deletion of the scientific qualification."
+  },
+  "paragraph_risk_inputs": [
+    "defensive_expression_count",
+    "repeated_expression_count",
+    "unnecessary_disclaimer_count",
+    "stacked_hedge_count",
+    "semantic_repetition_count",
+    "paragraph_length"
+  ],
+  "document_report_fields": [
+    "total_findings",
+    "high_risk_findings",
+    "moderate_risk_findings",
+    "low_risk_findings",
+    "protected_findings",
+    "repeated_patterns",
+    "overall_defensive_writing_risk"
+  ],
+  "keyword_hit_policy": "A lexicon hit may initialize a candidate score, but the final score requires context and protection review.",
+  "protected_score_cap": 19,
+  "combination_bonus": {
+    "C01": 8,
+    "C02": 10,
+    "C03": 8,
+    "C04": 4,
+    "C05": 8,
+    "C06": 6,
+    "C07": 8,
+    "C08": 4,
+    "C09": 6,
+    "C10": 0
+  },
+  "category_seeds": {
+    "D01": {"redundancy": 14, "uncertainty": 0, "self_undermining": 0, "repetition": 0, "evasion": 4, "information_redundancy": 8},
+    "D02": {"redundancy": 4, "uncertainty": 16, "self_undermining": 0, "repetition": 0, "evasion": 2, "information_redundancy": 6},
+    "D03": {"redundancy": 6, "uncertainty": 2, "self_undermining": 0, "repetition": 0, "evasion": 14, "information_redundancy": 6},
+    "D04": {"redundancy": 4, "uncertainty": 2, "self_undermining": 16, "repetition": 0, "evasion": 2, "information_redundancy": 6},
+    "D05": {"redundancy": 10, "uncertainty": 2, "self_undermining": 2, "repetition": 8, "evasion": 4, "information_redundancy": 8},
+    "D06": {"redundancy": 8, "uncertainty": 0, "self_undermining": 0, "repetition": 4, "evasion": 10, "information_redundancy": 6},
+    "D07": {"redundancy": 8, "uncertainty": 8, "self_undermining": 2, "repetition": 2, "evasion": 6, "information_redundancy": 6},
+    "D08": {"redundancy": 4, "uncertainty": 4, "self_undermining": 0, "repetition": 0, "evasion": 14, "information_redundancy": 6},
+    "D09": {"redundancy": 4, "uncertainty": 8, "self_undermining": 12, "repetition": 0, "evasion": 2, "information_redundancy": 6}
+  }
+}

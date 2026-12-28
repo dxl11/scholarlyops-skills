@@ -1,0 +1,778 @@
+{
+  "skill": "defensive-writing-audit",
+  "language": "en",
+  "version": "0.2.0-draft",
+  "spec_status": "phase3_detailed",
+  "match_policy": "Phrase hits are candidates only. Isolated tokens in taxonomy.not_banned_single_tokens must never trigger deletion by themselves. Final revision requires context and protection review.",
+  "category_context_judgment": {
+    "D01": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost.",
+    "D02": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation.",
+    "D03": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not.",
+    "D04": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one.",
+    "D05": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept.",
+    "D06": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions.",
+    "D07": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges.",
+    "D08": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation.",
+    "D09": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+  },
+  "entries": {
+    "D01": [
+      {
+        "expression": "It is important to note that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It should be noted that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is worth noting that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is worth mentioning that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is important to mention that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It should be emphasized that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is important to emphasize that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is necessary to point out that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It should be pointed out that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is relevant to mention that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is essential to recognize that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is important to recognize that",
+        "candidate_only": true,
+        "context_judgment": "Overlaps D01 and D07. Classify by function: empty alert versus substantive recognition of a limit."
+      },
+      {
+        "expression": "It is worth highlighting that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It should be highlighted that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is noteworthy to mention that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is useful to note that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is significant to note that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is necessary to acknowledge that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is important to acknowledge that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      },
+      {
+        "expression": "It is worth acknowledging that",
+        "candidate_only": true,
+        "context_judgment": "Treat the disclaimer frame as a candidate only. Inspect the following clause: delete the frame only when the clause is an ordinary result or argument and no methodological, statistical, or interpretive detail would be lost."
+      }
+    ],
+    "D02": [
+      {
+        "expression": "may potentially",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "might possibly",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "could potentially",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "may possibly",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "might perhaps",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "could perhaps",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "may be able to",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "might be able to",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "it is possible that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "it may be possible that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "it might be possible that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "there is a possibility that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "there may be a possibility that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "it could perhaps be argued that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "it might be suggested that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "it may be hypothesized that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "it is conceivable that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "it is plausible that",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "perhaps potentially",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      },
+      {
+        "expression": "potentially possible",
+        "candidate_only": true,
+        "context_judgment": "Match stacked or formulaic uncertainty, not isolated may/might/could. Any simplification must keep the original evidence strength and must not convert association into causation."
+      }
+    ],
+    "D03": [
+      {
+        "expression": "We do not intend to suggest that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "We do not claim that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "This study does not attempt to",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "This paper does not seek to",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "We are not suggesting that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "It is not our intention to",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "This should not be interpreted as",
+        "candidate_only": true,
+        "context_judgment": "Often protects against causal or stronger readings. Retain when tied to design or evidence limits."
+      },
+      {
+        "expression": "This is not intended to imply that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "We do not wish to imply that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "We are not claiming that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "It should not be taken to mean that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "This does not necessarily mean that",
+        "candidate_only": true,
+        "context_judgment": "Often a legitimate inference boundary. Revise only if the sentence adds no conceptual or evidential distinction."
+      },
+      {
+        "expression": "We acknowledge that this may not",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "We recognize that this approach may not",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "We do not assume that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "We make no claim that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      },
+      {
+        "expression": "It would be inappropriate to conclude that",
+        "candidate_only": true,
+        "context_judgment": "Check whether the non-claim sentence performs a necessary conceptual or causal-inference distinction. Empty denials of extreme readings are revision candidates; design-tied boundaries are not."
+      }
+    ],
+    "D04": [
+      {
+        "expression": "merely",
+        "candidate_only": true,
+        "context_judgment": "Candidate only in contribution or self-assessment contexts. Contrastive uses such as 'not merely X but Y' are not automatic D04 findings."
+      },
+      {
+        "expression": "only a preliminary attempt",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "just an initial exploration",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "a modest contribution",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "a limited attempt",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "a relatively small contribution",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "not particularly significant",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "somewhat limited",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "rather preliminary",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "only provides a basic understanding",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "merely offers insights",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "just provides an indication",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "a relatively weak contribution",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "not sufficiently comprehensive",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "far from comprehensive",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "a very limited contribution",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "a small step toward understanding",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "only partially addresses",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "a tentative contribution",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      },
+      {
+        "expression": "a relatively modest effort",
+        "candidate_only": true,
+        "context_judgment": "Distinguish rhetorical self-belittling from an accurate exploratory, pilot, or preliminary design label. Do not upgrade a true preliminary assessment to a definitive one."
+      }
+    ],
+    "D05": [
+      {
+        "expression": "It is important to acknowledge the limitations of this study",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "Several limitations should be acknowledged",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "This study has certain limitations",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "The present study is subject to several limitations",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "Some limitations must be considered",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "The limitations of this study should be taken into account",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "It is necessary to recognize the limitations",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "These findings should be interpreted cautiously",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "Caution should be exercised when interpreting",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "The results should be considered in light of the limitations",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "The findings must be interpreted within the study's limitations",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "We acknowledge that this study has limitations",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      },
+      {
+        "expression": "It should be recognized that this study is limited by",
+        "candidate_only": true,
+        "context_judgment": "A limitation phrase is a candidate for merge only after checking whether later statements add new limiting information. Distinct limitation types must be kept."
+      }
+    ],
+    "D06": [
+      {
+        "expression": "It is beyond the scope of this study",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "This study does not cover",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "This paper does not address",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "We do not examine",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "We do not investigate",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "The present study is not concerned with",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "This research does not attempt to cover",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "It is not within the scope of this paper",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "This issue is not addressed here",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "This aspect is outside the scope",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "A detailed investigation is beyond the scope",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "We leave this question for future research",
+        "candidate_only": true,
+        "context_judgment": "Keep one clear scope or sample boundary. Repeated apologies for unstudied topics are candidates; population, setting, and analysis restrictions are not automatic deletions."
+      },
+      {
+        "expression": "This study focuses exclusively on",
+        "candidate_only": true,
+        "context_judgment": "Usually a necessary scope statement. Keep one clear occurrence."
+      },
+      {
+        "expression": "The analysis is restricted to",
+        "candidate_only": true,
+        "context_judgment": "Usually a necessary scope statement. Do not delete by default."
+      }
+    ],
+    "D07": [
+      {
+        "expression": "While it may be true that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "Although it is possible that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "It should nevertheless be acknowledged that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "Admittedly",
+        "candidate_only": true,
+        "context_judgment": "May introduce a real concession. Inspect whether the following content is a genuine limitation or counterpoint."
+      },
+      {
+        "expression": "To some extent",
+        "candidate_only": true,
+        "context_judgment": "May be a legitimate bound on claim scope. Flag mainly when stacked with other hedges."
+      },
+      {
+        "expression": "In some respects",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "In certain circumstances",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "It is worth considering that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "One might argue that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "It could be argued that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "It may also be the case that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "It should not be overlooked that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "It is nevertheless possible that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "Despite the possibility that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "Notwithstanding the fact that",
+        "candidate_only": true,
+        "context_judgment": "Do not delete although/however/nevertheless because they appear. Keep a concession that introduces a real limitation or counter-consideration; simplify only stacked empty hedges."
+      },
+      {
+        "expression": "It is important to recognize that",
+        "candidate_only": true,
+        "context_judgment": "Overlaps D01 and D07. Classify by function: empty alert versus substantive recognition of a limit."
+      },
+      {
+        "expression": "It is also worth mentioning that",
+        "candidate_only": true,
+        "context_judgment": "Overlaps D01 and D07. Classify by whether new information follows."
+      }
+    ],
+    "D08": [
+      {
+        "expression": "It is generally believed that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It is widely assumed that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It is often suggested that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It has sometimes been argued that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It is commonly thought that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It could be said that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It might be considered that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It is possible to suggest that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "There are reasons to believe that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It seems reasonable to assume that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It is generally recognized that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It is often considered that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "Some may argue that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      },
+      {
+        "expression": "It has been suggested by some researchers that",
+        "candidate_only": true,
+        "context_judgment": "Ask whether the claim is from this study, a cited source, or an unspecified community. Attribute only with sources already present; never invent a citation."
+      }
+    ],
+    "D09": [
+      {
+        "expression": "may offer some insights",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "might provide a useful perspective",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "could contribute to",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "may potentially contribute to",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "perhaps offers an understanding of",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "provides some possible implications",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "may be of some value",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "could be useful for understanding",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "might help to explain",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "may offer a modest contribution",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "could potentially inform",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "might provide a basis for",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      },
+      {
+        "expression": "possibly advances our understanding",
+        "candidate_only": true,
+        "context_judgment": "If the manuscript already reports the result or method, state that contribution directly. Keep a single hedge when the contribution is prospective or unmeasured."
+      }
+    ]
+  }
+}
