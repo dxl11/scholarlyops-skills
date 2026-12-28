@@ -1,565 +1,423 @@
-- 
+<div align="center">
 
--  <div align="center">
+<img src="assets/scholarlyops-logo.jpg" alt="ScholarlyOps" width="260" />
 
-  <img src="assets/scholarlyops-logo.jpg" alt="ScholarlyOps" width="280" />
+# ScholarlyOps
 
-  # ScholarlyOps
+### 基于科研证据的可扩展 AI 工作流技能集
 
-  ### 让科研过程更有章法，让学术表达更有依据。
+学术研究工作流 Skills —— 面向大学生、研究生和科研初学者的模块化 Agent Skills 工具包。
 
-  **An Evidence-Centered AI Skills Toolkit for Academic Research and Scholarly Writing**
+[官方网站](https://ailwb.com/) · [中文](README.md) · [English](README_EN.md)
 
-  从研究问题、文献检索，到证据组织、论文写作、一致性审计与审稿回复，ScholarlyOps 将科研工作中容易被忽略、难以追踪的关键环节，转化为结构化、可执行、可检查的 AI 工作流。
+`事实保真` · `证据可追溯` · `修改可审计` · `工作流可测试`
 
-  [官方网站](https://ailwb.com/) · [中文文档](README.md) · [English](README_EN.md)
+**当前状态：六个 Skill 均为 Draft。** 流程与边界已经写清，并配有本地结构验证与合成评测；尚未达到 Beta / Stable。
 
-  ```
-  Evidence-Centered` · `Traceable` · `Auditable` · `Modular` · `Testable
-  ```
+</div>
 
-  </div>
+---
 
-  ## 为什么要做 ScholarlyOps
+**目录**
 
-  科研并不只是把一篇论文写出来。
+[项目初心](#项目初心) · [项目定位](#项目定位) · [科研工作流](#科研工作流) · [六个 Skill](#六个-skill) · [设计原则](#设计原则) · [安装](#安装) · [使用示例](#使用示例) · [项目状态](#项目状态) · [开发与验证](#开发与验证) · [学术诚信](#学术诚信与数据安全) · [贡献与文档](#贡献与文档)
 
-  对于刚刚接触科研的大学生、研究生，以及需要独立完成学术写作的研究者而言，真正困难的往往不是某一个句子怎么写，而是如何把一个想法逐步变成一项有依据、有逻辑、经得起检验的研究。
+## 项目初心
 
-  很多人都有过类似的经历：
+科研训练里，真正费时的常常不是某一句怎么写，而是如何把一个还没想清楚的想法，逐步变成一项有范围、有材料、有证据、经得起追问的研究。
 
-  - **不知道从哪里开始。** 有了一个大致的研究想法，却不知道如何明确研究问题、界定研究范围，也不知道怎样把想法变成可执行的研究计划。
-  - **面对文献无从下手。** 搜索结果很多，却难以判断哪些文献真正相关；读过的材料分散在不同地方，重要结论、研究方法和局限也很难系统整理。
-  - **知道要写什么，却不知道如何论证。** 论文中有观点、有数据，也有引用，但它们之间是否形成了可靠的证据链，往往需要反复推敲。
-  - **担心 AI 帮忙越界。** 通用 AI 可以让文字更加流畅，却也可能在润色过程中改变数据、扩大结论、混淆相关与因果，甚至生成看似合理却未经核实的引用。
-  - **论文修改缺乏系统性。** 从摘要到正文，从图表到结论，内容可能出现不一致；审稿意见逐条处理之后，也不容易确认每一项意见是否都得到妥善回应。
+大学生、研究生和刚开始独立做研究的人，经常会碰到这些具体困难：
 
-  这些问题并不意味着研究者不够努力。
+- **研究问题还是一团想法。** 有题目，却说不清对象、范围、变量和“这篇研究到底要回答什么”。
+- **文献很多，检索却没有策略。** 关键词换来换去，数据库语法容易混用，读过的材料也很难留下可复查的记录。
+- **段落写顺了，证据却对不上。** 观点、数据、图表和引用同时出现，但它们之间是否构成可核查的证据链，往往要事后才发现。
+- **通用 AI 容易把文字写得更满。** 润色过程中，样本量、单位、相关与因果、结论强度都可能被悄悄改写；看起来合理的引用，也未必经过核验。
+- **修改缺少追踪。** 摘要、正文、图注和结论可能互相打架；审稿意见拆开处理后，也很难确认每一条是否真正落地。
 
-  科研本身就有较高的知识门槛、信息组织成本和论证要求。尤其在科研训练的早期阶段，很多时间花在了摸索方法、整理材料、反复修改，以及避免本可以提前发现的错误上。
+这些问题并不说明研究者不够努力。科研本身就有较高的信息组织成本和论证要求。AI 可以降低整理、起草和复查的成本，但前提是它分得清：哪些内容可以整理，哪些表达可以改，哪些判断必须回到证据，哪些决定必须留给作者。
 
-  AI 可以帮助我们降低这些工作成本，但前提是：它必须知道哪些内容可以整理，哪些表达可以优化，哪些判断必须有证据支持，以及哪些决定不能擅自替研究者作出。
+ScholarlyOps 从这里出发。它希望把科研过程中零散、重复、容易出错的环节，整理成可执行、可检查的工作流。它不替代研究者思考，也不替研究者制造证据。
 
-  **ScholarlyOps 正是基于这样的想法而建立。**
+## 项目定位
 
-  我们希望把科研过程中那些零散、重复、容易出错的工作，逐步整理成一套清晰的工作流，让研究者不必每次都从头摸索，也不必为了追求表达流畅而牺牲学术严谨性。
+ScholarlyOps 是一套**模块化、证据导向的 AI Agent Skills 工具包**，不是提示词合集，也不是自动生成论文的工具。
 
-  我们不希望 AI 替代研究者思考，更不希望 AI 替研究者制造证据。
+每个 Skill 对应一类具体任务，可以单独安装，也可以按科研阶段组合使用。权威源码位于 [`.agents/skills/`](.agents/skills/)。品牌与元数据以 [`project.json`](project.json) 为准。
 
-  我们希望它成为一个可靠的科研协作工具：帮助研究者整理信息、组织论证、发现问题、追踪修改，并把最终的判断权留给研究者。
+它当前覆盖六条工作流：
 
-  ## 项目定位
+| 科研阶段 | Skill | 核心任务 |
+| --- | --- | --- |
+| 研究准备 | [`research-context`](.agents/skills/research-context/) | 整理目标、设计、变量、结果、限制与待核实项 |
+| 文献准备 | [`literature-search`](.agents/skills/literature-search/) | 规划问题框架、关键词矩阵、分库检索式与迭代记录 |
+| 论文写作 | [`evidence-writing`](.agents/skills/evidence-writing/) | 在证据约束下起草或改写，避免无据拔高结论 |
+| 论文审查 | [`manuscript-audit`](.agents/skills/manuscript-audit/) | 检查跨章节一致性与证据风险 |
+| 表达校准 | [`defensive-writing-audit`](.agents/skills/defensive-writing-audit/) | 识别不必要的防御性措辞，同时保留科学谨慎 |
+| 审稿修改 | [`review-response`](.agents/skills/review-response/) | 拆分审稿意见，并关联修改、证据与回复状态 |
 
-  ScholarlyOps 是一套面向学术研究与科研写作场景的 **模块化 AI Agent Skills 工具包**。
+项目要解决的，不是“让 AI 写得更多”，而是让科研工作中的每一步更容易回到材料、更容易复查、更容易交代改了什么。
 
-  它不是简单的提示词集合，也不是一个承诺自动完成科研工作的论文生成器。
+## 科研工作流
 
-  它尝试将科研生命周期中的关键任务拆分为职责明确、边界清晰、能够组合使用的 Skills，并通过结构化输出、规则检查、证据追踪和可审计修改，让 AI 参与科研工作的过程更加透明。
+下图给出一条常见路径。六个 Skill 都可以单独使用；图中的顺序表示衔接关系，不表示每次任务都必须从头跑到尾。
 
-  项目目前覆盖六个主要工作流：
+<p align="center">
+  <img src="assets/readme-workflow-overview.png" alt="ScholarlyOps 六个 Skill 的科研工作流总览" width="920" />
+</p>
 
-  | 科研阶段 | Skill                     | 核心任务                                           |
-  | -------- | ------------------------- | -------------------------------------------------- |
-  | 研究准备 | `research-context`        | 整理研究背景、目标、设计、变量、结果和待核实事项   |
-  | 文献准备 | `literature-search`       | 构建研究问题、关键词矩阵、数据库检索式与检索策略   |
-  | 论文写作 | `evidence-writing`        | 在证据约束下组织论点、起草和修改学术文本           |
-  | 论文审查 | `manuscript-audit`        | 检查论文不同章节、图表和数据之间的一致性           |
-  | 审稿修改 | `review-response`         | 拆分审稿意见，追踪修改、证据与回复状态             |
-  | 表达优化 | `defensive-writing-audit` | 识别不必要的防御性表达，避免过度免责声明和自我削弱 |
+衔接时通常传递这些内容：
 
-  六个 Skills 各自独立，也可以根据科研任务组合使用。
+- `research-context` → `literature-search` / `evidence-writing`：已确认事实、缺失项与待核实清单
+- `literature-search` → `evidence-writing`：检索策略与待核验文献，而不是虚构命中结果
+- `evidence-writing` → `manuscript-audit`：带证据标注的草稿或改写稿
+- `manuscript-audit` → `defensive-writing-audit` / `review-response`：分级问题、位置与待确认项
+- `defensive-writing-audit` → 作者复核：保留项、修改建议与新输出文件
+- `review-response` → 作者决定：意见映射、回复草稿与未完成事项
 
-  **项目的核心不是让 AI 写得更多，而是让科研工作中的每一步更有依据、更容易检查。**
+无论走到哪一步，默认都生成新文件或报告，不覆盖原稿。最终判断权属于研究者。
 
-  ## 核心设计原则
+## 六个 Skill
 
-  ScholarlyOps 将学术可靠性放在语言流畅度之前。
+六个 Skill 使用同一套展示规范：适用场景、主要产出、明确不做的事、与其他模块的关系，以及当前成熟度。全部为 **Draft**。
 
-  ### 01. 事实保真（Factual Integrity）
+<p align="center">
+  <img src="assets/readme-skill-map.png" alt="六个 Skill 的职责与能力边界" width="920" />
+</p>
 
-  不为了改善语言表达而擅自改变研究事实。
+### 01 · research-context
 
-  样本量、实验条件、统计结果、变量定义、研究设计和结论强度都应受到保护。对于无法确认的信息，明确标记，而不是自行补全。
+**研究上下文整理** · Draft
 
-  ### 02. 证据可追溯（Evidence Traceability）
+把杂乱笔记、实验记录、数据摘要和文献条目，整理成可审计的研究记录。它区分已知事实、作者解释、合理推论、缺失信息和待核实内容；空字段写 `MISSING`，不补造实验或统计。
 
-  重要的学术主张应尽可能关联其依据。
+| 项 | 说明 |
+| --- | --- |
+| 适用 | 材料散乱，需要先把研究上下文整理清楚 |
+| 产出 | 结构化记录，建议文件名 `research_context_record.md` |
+| 不做 | 编造缺失实验；把猜测标成已核实事实 |
+| 衔接 | 可为文献检索、证据写作、审计和审稿回复提供共同底稿 |
+| 入口 | [`.agents/skills/research-context/`](.agents/skills/research-context/) |
 
-  证据可以来自原始材料、研究数据、论文内容、图表或参考文献。无法核查的内容，应明确区分为待核实或未经支持，而不能仅凭语言上的合理性视为事实。
+### 02 · literature-search
 
-  ### 03. 修改可审计（Auditable Revision）
+**文献检索策略规划** · Draft
 
-  每一项重要修改都应该有迹可循。
+把模糊选题收成可执行的检索方案：研究问题、概念拆分、同义词矩阵、数据库选择、分库检索式和迭代记录。默认模式是 **Strategy Only**：只生成策略与查询草案，不虚构命中数，也不声称已经完成数据库检索。只有当前环境确实具备检索工具和访问权限时，才进入 Search Assisted。
 
-  尽可能保留原文、修订内容、修改理由、相关证据和待作者确认事项。默认生成新输出，不直接覆盖原始稿件。
+| 项 | 说明 |
+| --- | --- |
+| 适用 | 不会选词、不会选库，或需要可复查的检索计划 |
+| 产出 | 检索策略草案，建议文件名 `literature_search_strategy.md` |
+| 不做 | 虚构命中、题名、DOI；编造已核实的 MeSH / Emtree |
+| 衔接 | 为后续阅读和 `evidence-writing` 提供待核验文献线索 |
+| 入口 | [`.agents/skills/literature-search/`](.agents/skills/literature-search/) |
 
-  ### 04. 科学谨慎（Scientific Calibration）
+PubMed / Scopus / Web of Science / Google Scholar 语法说明属于摘要级核对。正式检索前，仍须对照各库现行帮助页。合成案例见 [`evals/cases/literature-search/`](evals/cases/literature-search/)；本地运行器对这些语义案例会 skip，不记为通过。
 
-  表达的确定程度必须与证据强度相匹配。
+### 03 · evidence-writing
 
-  相关性不能随意改成因果关系，初步发现不能写成确定结论，统计学不显著也不能被包装成支持性证据。
+**证据约束写作** · Draft
 
-  优化表达，不等于强化结论。
+在用户提供的研究上下文、数据和可核验文献范围内起草或改写段落。重要主张尽量绑定证据位置；相关不等于因果，趋势不等于显著，“提示”不等于“证明”。材料不足时标记缺口，不编造数据或文献。
 
-  ### 05. 模块化协作（Modular Workflow）
+| 项 | 说明 |
+| --- | --- |
+| 适用 | 需要按证据起草摘要、引言、结果或讨论 |
+| 产出 | 新草稿或差异报告，建议文件名 `evidence_draft.md` |
+| 不做 | 为文采夸大结论；虚构引用或实验结果 |
+| 衔接 | 推荐先有 `research-context`；写完后可交给 `manuscript-audit` |
+| 入口 | [`.agents/skills/evidence-writing/`](.agents/skills/evidence-writing/) |
 
-  不同科研任务应由职责明确的模块处理。
+### 04 · manuscript-audit
 
-  文献检索、证据写作、论文审计和审稿回复各自有不同的目标与判断标准。模块可以协作，但不应混淆职责，也不应让某个 Skill 越权替代其他环节的判断。
+**论文一致性与证据风险审计** · Draft
 
-  ### 06. 可验证、可改进（Testable and Iterative）
+检查摘要、正文、图表、补充材料与结论是否互相一致，并按 Critical / Major / Minor / Needs Review 报告风险。本地脚本可检查部分字面数值冲突和单位 token 冲突，并处理格式差与四舍五入容差。脚本输出的是候选问题，不是完整的科研语义审计，也不能替代作者或领域专家判断。
 
-  项目不仅关注 Skill 能否被调用，也关注规则能否检查、案例能否复现、结果能否评估。
+| 项 | 说明 |
+| --- | --- |
+| 适用 | 投稿前自查，或大改之后核对全文是否对得上 |
+| 产出 | 审计报告，建议文件名 `manuscript_audit_report.md` |
+| 不做 | 默认覆盖原稿；把无法核查直接写成已确认错误 |
+| 衔接 | 可接收写作稿；报告可供 `review-response` 引用 |
+| 入口 | [`.agents/skills/manuscript-audit/`](.agents/skills/manuscript-audit/) |
 
-  确定性脚本测试与需要语义理解的任务分别报告，不将未执行的检查包装成通过。
+在该 Skill 安装目录中，可运行：
 
-  ## 六大核心 Skills
+```bash
+python scripts/check_numeric_consistency.py --input <file>
+python scripts/check_unit_tokens.py --input <file>
+```
 
-  ScholarlyOps 采用模块化设计。每个 Skill 对应科研过程中的一类具体任务，拥有独立的使用说明、输入要求、输出规范和能力边界。
+合成案例见 [`evals/cases/manuscript-audit/`](evals/cases/manuscript-audit/)。
 
-  ### 01. Research Context
+### 05 · defensive-writing-audit
 
-  **研究上下文整理**
+**防御性写作审计** · Draft
 
-  <sub>从零散材料到结构化研究信息</sub>
+识别没有增加信息量的防御性表达，例如不必要的免责声明、同一命题上的叠加缓和、预防性辩解和贡献陈述的自我削弱。它不把 `may` / `might` / `could` / `suggest` 直接当作删除依据，也不为了让文章显得更有信心而强化结论。统计限定、研究设计、样本与时间范围、因果边界、文献边界和真实局限必须保留。
 
-  科研工作通常从大量尚未整理的信息开始：研究想法、实验记录、文献摘录、数据说明，以及各种尚未确认的判断。
+| 项 | 说明 |
+| --- | --- |
+| 适用 | 论文、段落或审稿回复中出现过多空泛辩解 |
+| 产出 | 审计报告或新文本；默认不覆盖原稿 |
+| 不做 | 核验引用、复核统计、判断结论是否充分，或判断文本是否由 AI 生成 |
+| 衔接 | 证据是否充分看 `evidence-writing`；跨章节一致性看 `manuscript-audit` |
+| 入口 | [`.agents/skills/defensive-writing-audit/`](.agents/skills/defensive-writing-audit/) |
 
-  `research-context` 用于将这些材料整理成结构化研究上下文，帮助研究者区分已经确认的事实、研究者解释、待核实内容与信息缺口。
+需要程序检查时，在该 Skill 安装目录运行：
 
-  主要任务：
+```bash
+python scripts/run_workflow.py --mode Audit --input <file>
+```
 
-  - 整理研究背景、研究目标与核心问题。
-  - 记录研究设计、样本、变量和测量方式。
-  - 汇总已有结果与研究限制。
-  - 区分事实、解释、推测和待确认信息。
-  - 形成可供后续科研工作流使用的结构化记录。
+合成夹具见 [`.agents/skills/defensive-writing-audit/tests/fixtures/cases.json`](.agents/skills/defensive-writing-audit/tests/fixtures/cases.json)。夹具指标只描述封闭合成集，不能宣传为真实稿件准确率。
 
-  [查看 Skill](.agents/skills/research-context/)
+### 06 · review-response
 
-  ### 02. Literature Search
+**审稿意见回复** · Draft
 
-  **文献检索策略规划**
+把审稿意见拆成可独立处理的条目，并映射到稿件位置、拟修改内容、证据、回复草稿和状态。状态必须诚实：`not_started`、`in_progress`、`done`、`wont_fix_with_rationale`、`needs_author_decision`。未完成的实验或修改，不能写成已经完成。
 
-  <sub>让文献检索从模糊搜索变成系统化策略</sub>
+| 项 | 说明 |
+| --- | --- |
+| 适用 | 已收到审稿意见，需要拆分、追踪并起草回复 |
+| 产出 | `review_response_tracker.md`，以及可选的回复信草稿 |
+| 不做 | 伪造实验、页码、行号或作者未作出的决定 |
+| 衔接 | 可引用 `manuscript-audit` 报告和研究上下文 |
+| 入口 | [`.agents/skills/review-response/`](.agents/skills/review-response/) |
 
-  文献检索不仅是输入几个关键词，更重要的是明确研究问题、确定概念边界，并针对不同数据库设计合适的检索策略。
+## 设计原则
 
-  `literature-search` 帮助研究者建立可执行的文献检索方案，减少遗漏重要概念、检索范围不清晰和检索过程难以复现的问题。
+ScholarlyOps 把学术可靠性放在语言流畅度之前。
 
-  主要任务：
+1. **事实保真。** 不为文采改动样本量、数值、单位、设计、统计推断或结论强度。无法确认的信息明确标记，不自行补全。
+2. **证据可追溯。** 重要主张尽量关联原文、图表、数据或文献位置。无法核查时，区分为待核实或未经支持。
+3. **修改可审计。** 尽可能保留原文、修订、理由、证据和待作者确认项。默认生成新输出。
+4. **科学谨慎。** 表达的确定程度必须与证据强度匹配。优化表达，不等于强化结论。
+5. **模块化协作。** 各 Skill 职责分开。文献检索不代替写作，写作不代替审计，防御性写作审计也不代替引用核验。
+6. **可验证、可改进。** 结构验证、脚本测试、合成案例和真实场景评测分开报告。未执行的检查不记为通过。
 
-  - 结构化研究问题。
-  - 拆分核心概念与同义词。
-  - 构建关键词矩阵。
-  - 规划不同数据库的检索式。
-  - 记录检索策略、迭代过程和待验证事项。
+成熟度定义见 [产品规格](docs/PRODUCT_SPEC.md)：`Draft` / `Beta` / `Stable`。当前无一 Skill 超过 Draft。
 
-  **当前默认模式：Strategy Only。**
+## 安装
 
-  即生成检索策略与查询草案，不虚构检索命中数，也不声称已经完成数据库检索。只有在具备真实检索工具与相应权限时，才进入 Search Assisted 工作流。
+最终用户的主路径是：**让当前 Agent 把 Skill 装到用户级全局目录**。不必先克隆本仓库，也不必默认装进业务项目。一句自然语言不能保证所有 Agent 都自动成功，完整路径见 [安装指南](docs/zh-CN/installation.md)。
 
-  [查看 Skill](.agents/skills/literature-search/)
+### 推荐：让 Agent 安装
 
-  ### 03. Evidence Writing
+把下面整段复制到 Cursor / Claude Code / Codex 等当前会话：
 
-  **证据约束写作**
+```text
+请帮我安装 ScholarlyOps Skills。
 
-  <sub>让每一个重要论点都有相应依据</sub>
+仓库：https://github.com/dxl11/scholarlyops-skills
+权威路径：.agents/skills/
 
-  论文写作不应只关注语言是否流畅，更需要关注论点、数据、文献与推论之间是否建立了合理关系。
+六个 Skills（请先列出并让我选择全部或指定若干）：
+1. research-context
+2. literature-search
+3. evidence-writing
+4. manuscript-audit
+5. review-response
+6. defensive-writing-audit
 
-  `evidence-writing` 将证据约束引入学术写作过程，帮助研究者组织论证、起草段落和修改学术表达，同时避免无依据的结论强化。
+要求：
+1. 识别当前 Agent 名称与操作系统（Windows / macOS / Linux）。
+2. 优先使用本 Agent 的官方/内置安装方式；若不可用，再使用经核实的全局目录复制或 CLI 备用方案。
+3. 安装到用户级全局技能目录，供多个项目复用；不要默认装进当前业务项目目录。
+4. 安装前检查目标目录；若同名 Skill 已存在，先说明冲突并征求确认，未经确认不得覆盖。
+5. 保留所选 Skill 的完整必要内容：SKILL.md、references/、scripts/、examples/ 等（不要只拷一个空壳）。
+6. 安装后报告实际文件路径，并说明如何在本 Agent 中验证是否已加载（例如 / 菜单搜索 Skill 名）。
+7. 若无法完成安装，清楚说明原因，并给出本仓库文档中的替代方式（原生插件路径 / CLI）。
+8. 不要执行未经审查的远程脚本；不要写入真实 API Key 或凭据；不要改写 Git 历史。
+```
 
-  主要任务：
+### 备用：npx skills
 
-  - 建立主张与证据之间的对应关系。
-  - 根据研究材料组织段落与论证结构。
-  - 检查表达是否超出证据支持范围。
-  - 保留必要的统计限定和研究边界。
-  - 在不改变科学含义的前提下优化学术表达。
+需要 Node.js 18+。备用安装器是 [`npx skills`](https://github.com/vercel-labs/skills)。仓库元数据记录的维护环境验证版本是 1.7.4；当前 `npx` 可能解析到更新的 CLI 版本。
 
-  [查看 Skill](.agents/skills/evidence-writing/)
+```bash
+npx skills add dxl11/scholarlyops-skills --list
+npx skills add dxl11/scholarlyops-skills --global --agent cursor claude-code --skill '*'
+npx skills add dxl11/scholarlyops-skills --global --agent cursor --skill manuscript-audit
+npx skills list --global
+```
 
-  ### 04. Manuscript Audit
+安装后打开工作项目，用 `/` 搜索或点名 Skill。**文件落盘不等于已经加载。**
 
-  **论文一致性与证据风险审计**
+相关文档：[完整安装指南](docs/zh-CN/installation.md) · [Cursor 验收](docs/zh-CN/cursor-smoke-test.md) · [Installation (EN)](docs/en/installation.md)
 
-  <sub>从局部表达检查到跨章节一致性审查</sub>
+当前不能宣称的安装能力：
 
-  论文中的问题不一定出现在单独一句话里。
+- 本仓库尚未提供已验证的 Cursor / Claude 官方 Marketplace 插件包。
+- 本地 `npx skills add . --list` 当前可列出 6 个 Skill；这只说明本地发现成功，不等于远程安装或 IDE 加载已经验证。
+- Cursor IDE `/` 加载仍待用户 smoke-test。
+- Codex 与 Claude Code 的端到端安装，文档已核对，本环境未实测。
 
-  摘要中的结果可能与正文不一致，图表中的数字可能与文字描述不同，讨论部分也可能超出实际研究结果所能支持的范围。
+## 使用示例
 
-  `manuscript-audit` 用于检查论文不同部分之间的内容一致性，并对潜在证据风险进行分级报告。
+以下示例都要求使用稿件或材料副本，并保留原始文件。
 
-  主要任务：
+### 示例一：整理研究材料
 
-  - 检查摘要、正文、图表和结论之间的一致性。
-  - 检查部分数字、单位及相关表述冲突。
-  - 识别可能存在的证据支持不足。
-  - 标记需要进一步人工核实的内容。
-  - 按风险等级输出审计结果。
+适用：[`research-context`](.agents/skills/research-context/)
 
-  当前提供的本地脚本能够检查部分字面数值冲突与单位 token 冲突，并处理格式差异和四舍五入容差。
+1. 提供研究笔记、已有结果、限制和已知文献。
+2. 要求区分事实、解释、推论、缺失项和待核实项。
+3. 检查输出中的 `MISSING` 与证据状态，确认没有被补造的内容。
+4. 将整理后的记录交给后续检索或写作任务。
 
-  **注意：脚本检查不等于完整的科研语义审计，也不能替代作者或领域专家的判断。**
+### 示例二：检查论文一致性
 
-  [查看 Skill](.agents/skills/manuscript-audit/)
+适用：[`manuscript-audit`](.agents/skills/manuscript-audit/)
 
-  ### 05. Review Response
+1. 准备论文副本，提供摘要、相关正文、图注 / 表注和可选参考文献。
+2. 启用 `manuscript-audit`，要求核对数字、单位、研究结果和结论。
+3. 阅读分级报告，逐项核对位置、证据和待确认项。
+4. 对脚本无法确认的语义问题做人工复核。
 
-  **审稿意见分析与回复管理**
+| 等级 | 含义 |
+| --- | --- |
+| Critical | 可能改变科学解读的已确认冲突 |
+| Major | 重要不一致或证据缺口，需优先处理 |
+| Minor | 术语或次要表述问题 |
+| Needs Review | 语义可疑或证据不足，不能当作已确认错误 |
 
-  <sub>让每一条审稿意见都有对应的处理记录</sub>
+没有来源支持的猜测，最多标为 Needs Review。无法核查不等于错误；未发现错误也不等于证明不存在错误。
 
-  论文修改阶段最容易出现的问题之一，是审稿意见、实际修改和最终回复之间缺乏清晰对应关系。
+### 示例三：检查防御性写作
 
-  `review-response` 用于拆分和组织审稿意见，帮助研究者追踪每一项意见的处理情况，并明确哪些问题已经解决，哪些仍需要补充证据或作者决定。
+适用：[`defensive-writing-audit`](.agents/skills/defensive-writing-audit/)
 
-  主要任务：
+1. 准备论文、段落或审稿回复副本。
+2. 启用该 Skill，先执行 Audit。
+3. 阅读候选问题、保护项、修改建议和待确认事项。
+4. 如需修改，再执行 Revise，并用 Verify 检查科学含义是否被改动。
+5. 保留原文与新输出，不直接覆盖原稿。
 
-  - 将复杂审稿意见拆分为独立任务。
-  - 识别审稿人提出的问题与潜在要求。
-  - 将意见关联到论文修改位置。
-  - 记录修改内容、证据和回复状态。
-  - 区分已完成、部分完成和待作者决定事项。
+无语义模型时，Verify 的总体状态应为 `NOT_VERIFIED`，不能把未执行的模型检查写成通过。
 
-  [查看 Skill](.agents/skills/review-response/)
+## 项目状态
 
-  ### 06. Defensive Writing Audit
+> 本项目处于开发中。下列信息用于说明当前能力边界，不表示已经正式发布或获得认证。
 
-  **学术防御性写作审计**
+六个 Skill 均为 **Draft**：工作流、职责边界和本地检查已经建立，但还没有完成大规模真实论文验证，也没有完成真实数据库检索的规模化执行验证。
 
-  <sub>避免过度免责声明、重复让步与不必要的自我削弱</sub>
+| Skill | 状态 | 主要待验证事项 |
+| --- | --- | --- |
+| `research-context` | Draft | 真实科研材料上的整理效果 |
+| `literature-search` | Draft | 真实数据库检索执行与结果核对 |
+| `evidence-writing` | Draft | 真实学术文本中的证据约束效果 |
+| `manuscript-audit` | Draft | 真实论文盲测与语义审计能力 |
+| `defensive-writing-audit` | Draft | 真实稿件标注集与语义保护能力 |
+| `review-response` | Draft | 真实审稿意见处理效果 |
 
-  学术写作需要谨慎，但谨慎不意味着反复为研究结果辩解，也不意味着在每个结论之前都添加不必要的免责声明。
+### 已知限制
 
-  `defensive-writing-audit` 专门识别论文中可能存在的过度不确定表达、预防性辩解、重复强调局限、过度让步和贡献陈述削弱等问题。
+- 全部 Skill 仍为 Draft，不能按 Beta / Stable 或商业化成熟能力理解。
+- 合成案例不能替代真实场景评测。`tools/run_evals.py` 只自动评分 `manuscript-audit` 的确定性脚本案例；`agent_semantic` 案例会 skip，不记为通过。
+- `literature-search` 的仓库级案例全部为语义案例，本地运行器不执行。
+- `defensive-writing-audit` 的夹具放在 Skill 目录内，`tools/run_evals.py` 当前不评分该 Skill。
+- 部分脚本只能做确定性或启发式检查，不能独立完成复杂语义判断。
+- 程序测试通过，不等于论文审计能力已经充分验证。
+- 文献 API、自动投稿等能力尚未实现，只列于 [路线图](docs/ROADMAP.md)。
+- **许可证尚未确定。** 根目录目前没有 `LICENSE`。在添加许可证之前，不得宣称 MIT、Apache-2.0 或其他许可证。见 [open-questions.md](docs/decisions/open-questions.md)。
+- 品牌名称只做过轻量检索，**不是**商标法律清核。见 [`project.json`](project.json)。
+- 安全披露途径见 [SECURITY.md](SECURITY.md)。GitHub 私密漏洞报告是否已启用，需维护者在网页端确认；仓库没有单独编造的安全邮箱。
 
-  主要任务：
+### 评测如何分层
 
-  - 识别不必要的免责声明。
-  - 检查叠加缓和与过度不确定表达。
-  - 识别预防性辩解和自我削弱。
-  - 检查重复出现的局限性说明。
-  - 提供保持原有科学含义的修改建议。
+1. **结构验证**：检查 Skill 文件、目录和有限的元数据字段。
+2. **脚本测试**：检查确定性逻辑是否按预期运行。
+3. **合成案例评测**：检查预设场景下的行为。
+4. **真实场景评测**：使用真实或已脱敏材料，由人工或其他可靠方法评估。
+5. **语义能力验证**：确认 Agent 是否正确理解研究上下文、证据关系和科学含义。
 
-  它不会将 `may`、`might`、`suggest` 等词语直接视为错误，也不会为了让文章显得更有信心而强化研究结论。
+这五层不能互相替代。合成集上的通过，不代表真实科研场景中的同等准确率。说明见 [评测说明](evals/README.md)。
 
-  **科学谨慎必须保留，真正需要优化的是没有增加信息价值的防御性表达。**
+## 开发与验证
 
-  [查看 Skill](.agents/skills/defensive-writing-audit/)
+维护者可克隆仓库后，只编辑 [`.agents/skills/`](.agents/skills/)，不要另维护一套需要手工同步的 Skill 树。
 
-  ## 如何使用
+```bash
+git clone https://github.com/dxl11/scholarlyops-skills.git
+cd scholarlyops-skills
+```
 
-  ScholarlyOps 面向支持 Agent Skills 的 AI 编程与工作环境，优先考虑 Cursor，也可根据兼容性在其他 Agent 环境中使用。
+环境要求：
 
-  ### 推荐方式：让 Agent 帮你安装
+- 使用 Skill：兼容的 Agent 环境，优先 Cursor；Skill 本身没有额外的强制业务运行时。
+- 运行仓库验证与本地评测：Python **3.10+**，仅标准库。
+- 可选：Node.js 18+，用于 `npx skills` 发现与安装验证。
 
-  不需要先克隆整个仓库，也不需要默认将 Skills 安装到某个业务项目中。
+```bash
+python tools/validate_skills.py
+python -m unittest discover -s tests -v
+python -m unittest discover -s .agents/skills/manuscript-audit/tests -v
+python -m unittest discover -s .agents/skills/defensive-writing-audit/tests -v
+python tools/run_evals.py
+npx skills add . --list
+```
 
-  将以下指令复制到 Cursor、Claude Code、Codex 等支持相关能力的 Agent：
+`defensive-writing-audit` 的 Skill 内夹具可单独运行：
 
-  ```
-  请帮我安装 ScholarlyOps Skills。
-  
-  GitHub 仓库：
-  https://github.com/dxl11/scholarlyops-skills
-  
-  权威 Skills 根目录：
-  .agents/skills/
-  
-  当前提供六个 Skills：
-  - research-context
-  - literature-search
-  - evidence-writing
-  - manuscript-audit
-  - review-response
-  - defensive-writing-audit
-  
-  请按以下要求操作：
-  
-  1. 先检查当前 Agent 支持的官方 Skills 安装方式。
-  2. 列出六个 Skills 的名称与用途，让我选择安装全部或指定模块。
-  3. 优先安装到用户级全局 Skills 目录，以便跨项目使用。
-  4. 如果目标目录已经存在，请先检查内容并征求确认，不要直接覆盖。
-  5. 安装后报告每个 Skill 的实际安装路径。
-  6. 说明如何验证 Skill 已被当前 Agent 正确加载。
-  7. 如果安装失败，请说明原因，并提供 CLI 或手动安装方案。
-  8. 不要将仅仅复制文件描述为已经成功加载。
-  ```
+```bash
+python .agents/skills/defensive-writing-audit/scripts/run_case_eval.py
+```
 
-  ### 备用方式：使用 npx skills
+测试通过只代表对应测试范围内的结果符合预期。
 
-  需要 Node.js 18+。
+### 目录结构
 
-  项目提供的 CLI 备用安装命令如下：
+```text
+scholarlyops-skills/
+├── README.md / README_EN.md
+├── project.json
+├── assets/                      # Logo 与 README 示意图
+├── .agents/skills/              # 权威 Skill 源
+│   ├── research-context/
+│   ├── literature-search/
+│   ├── evidence-writing/
+│   ├── manuscript-audit/
+│   ├── defensive-writing-audit/
+│   └── review-response/
+├── docs/                        # 产品、架构、安装、决策
+├── evals/                       # 合成评测案例
+├── tools/                       # validate_skills.py / run_evals.py
+├── tests/
+└── .github/workflows/
+```
 
-  **查看仓库中可安装的 Skills**
+## 学术诚信与数据安全
 
-  ```
-  npx skills add dxl11/scholarlyops-skills --list
-  ```
+- 不得伪造实验、数值、引文支持或“已完成修改”。
+- 不得将未经核实的信息标记为已验证。
+- 不得为了改善表达而改变研究事实或结论强度。
+- 默认不覆盖用户原始稿件。
+- 证据状态使用：`verified` / `partially_supported` / `unverified` / `unsupported` / `conflicting`。模型“觉得合理”不等于 `verified`。
+- 引用核验分层进行：文献是否存在 → 元数据是否正确 → 内容是否支持主张 → 引用是否适合当前论证。一条真实存在的文献，不代表它支持当前句子。
+- 私有稿件与输出目录由 [`.gitignore`](.gitignore) 保护，包括 `manuscripts/private/`、`papers/private/`、`outputs/` 等路径。
+- 涉及真实研究材料时，应遵守所在机构、期刊和数据提供方的保密要求。
+- 安全问题按 [SECURITY.md](SECURITY.md) 私下报告，不要在公开 Issue 中粘贴密钥或未脱敏稿件。
 
-  **安装全部 Skills**
+## 贡献与文档
 
-  ```
-  npx skills add dxl11/scholarlyops-skills --global --agent cursor claude-code --skill '*'
-  ```
+欢迎改进文档、评测案例、验证工具和 Skill 指令。贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。中英文 README、安装说明和架构文档应保持核心事实一致；不要虚构已完成功能、测试成绩或许可证。
 
-  **只安装论文审计模块**
+- [产品规格](docs/PRODUCT_SPEC.md)
+- [路线图](docs/ROADMAP.md)
+- [架构（中文）](docs/zh-CN/architecture.md) · [Architecture (EN)](docs/en/architecture.md)
+- [待决策事项](docs/decisions/open-questions.md) · [插件分发说明](docs/decisions/plugin-distribution.md)
+- [评测说明](evals/README.md) · [更新日志](CHANGELOG.md)
+- [English README](README_EN.md)
 
-  ```
-  npx skills add dxl11/scholarlyops-skills --global --agent cursor --skill manuscript-audit
-  ```
+<div align="center">
 
-  **查看全局安装情况**
+ScholarlyOps 希望帮助研究者减少重复劳动，把精力留给提出问题、理解证据、形成判断，并对自己的研究负责。
 
-  ```
-  npx skills list --global
-  ```
+[官方网站](https://ailwb.com/) · [GitHub](https://github.com/dxl11/scholarlyops-skills)
 
-  安装后，打开工作项目，在 Agent 中使用 `/` 搜索或直接指定 Skill 名称。
+<sub>ScholarlyOps · Evidence-Centered Academic Research Workflows</sub>
 
-  **重要：文件成功复制到目录，不代表 Agent 已经成功加载。**
-
-  不同 Agent 对 Skills 的发现、加载和调用机制可能不同，需要在实际环境中完成验证。
-
-  相关文档：
-
-  - [完整安装指南](docs/zh-CN/installation.md)
-  - [Cursor 加载验收](docs/zh-CN/cursor-smoke-test.md)
-  - [英文安装指南](docs/en/installation.md)
-  - [npx skills 官方项目](https://github.com/vercel-labs/skills)
-
-  ## 使用示例
-
-  ### 示例一：检查论文的一致性
-
-  适用 Skill：`manuscript-audit`
-
-  1. 准备论文副本，提供摘要、正文、图表及相关参考资料。
-  2. 启用 `manuscript-audit`。
-  3. 要求检查不同章节之间的数字、单位、研究结果和结论一致性。
-  4. 查看分级报告，逐项确认风险位置与依据。
-  5. 对无法通过脚本确认的语义问题进行人工复核。
-
-  报告示例中的风险等级：
-
-  | 等级         | 含义                         |
-  | ------------ | ---------------------------- |
-  | Critical     | 可能影响核心研究事实或结论   |
-  | Major        | 重要数据、论证或一致性问题   |
-  | Minor        | 局部表达、格式或较低风险问题 |
-  | Needs Review | 需要作者或领域专家进一步判断 |
-
-  合成测试案例：
-
-  [manuscript-audit 测试集](evals/cases/manuscript-audit/)
-
-  ### 示例二：检查论文中的防御性写作
-
-  适用 Skill：`defensive-writing-audit`
-
-  1. 准备论文或需要检查的段落副本。
-  2. 启用 `defensive-writing-audit`。
-  3. 提供论文、段落或审稿回复，执行 Audit。
-  4. 阅读候选问题、判断依据、修改建议和待确认事项。
-  5. 如需修改，执行 Revise，并通过 Verify 检查。
-  6. 保留原文与修改结果，不直接覆盖原稿。
-
-  需要程序检查时，可在 Skill 安装目录运行：
-
-  ```
-  python scripts/run_workflow.py --mode Audit --input <file>
-  ```
-
-  当前合成夹具：
-
-  [defensive-writing-audit 测试案例](.agents/skills/defensive-writing-audit/tests/fixtures/cases.json)
-
-  合成夹具结果只反映有限测试样本上的表现，不能作为真实论文检测准确率的依据。
-
-  ## 项目状态与成熟度
-
-  ScholarlyOps 目前处于持续开发阶段。
-
-  六个 Skills 均为 **Draft**，已经建立基本工作流、能力边界、文档规范和本地测试，但尚未达到 Beta 或 Stable 阶段。
-
-  | Skill                   | 当前状态 | 主要待验证事项               |
-  | ----------------------- | -------- | ---------------------------- |
-  | research-context        | Draft    | 真实科研材料整理效果         |
-  | literature-search       | Draft    | 真实数据库检索执行与结果验证 |
-  | evidence-writing        | Draft    | 真实学术文本中的证据约束效果 |
-  | manuscript-audit        | Draft    | 真实论文盲测与语义审计能力   |
-  | review-response         | Draft    | 真实审稿意见处理效果         |
-  | defensive-writing-audit | Draft    | 真实稿件标注集与语义保护能力 |
-
-  ### 当前已知限制
-
-  - 尚未完成大规模真实论文验证。
-  - 尚未完成真实数据库检索的规模化执行验证。
-  - 合成案例不能替代真实场景评测。
-  - 部分脚本只能执行确定性或启发式检查，不能独立完成复杂的语义判断。
-  - 需要 Agent 或人工参与的评测案例可能显示为 Skip，不应将其理解为测试通过。
-  - 不同 Agent 的 Skills 加载、调用和兼容性仍需要逐一验证。
-  - 文献 API、自动投稿等功能尚未实现，仅作为未来规划。
-
-  ### 关于评测结果
-
-  项目严格区分：
-
-  1. **结构验证**：检查 Skill 文件、目录和元数据是否符合项目规范。
-  2. **脚本测试**：检查确定性逻辑是否按预期运行。
-  3. **合成案例评测**：检查预设场景下的行为。
-  4. **真实场景评测**：使用真实研究材料，通过人工标注或其他可靠方法评估实际表现。
-  5. **语义能力验证**：确认 Agent 是否能够正确理解研究上下文、证据关系和科学含义。
-
-  以上测试不能相互替代。
-
-  尤其是合成案例上的高分，不代表系统已经具备真实科研场景中的同等准确率。
-
-  成熟度定义见：[产品规格](docs/PRODUCT_SPEC.md)。
-
-  ## 项目目录
-
-  ```
-  scholarlyops-skills/
-  ├── README.md
-  ├── README_EN.md
-  ├── project.json
-  ├── .agents/
-  │   └── skills/
-  │       ├── research-context/
-  │       ├── literature-search/
-  │       ├── evidence-writing/
-  │       ├── manuscript-audit/
-  │       ├── review-response/
-  │       └── defensive-writing-audit/
-  ├── docs/
-  │   ├── zh-CN/
-  │   ├── en/
-  │   ├── PRODUCT_SPEC.md
-  │   └── ROADMAP.md
-  ├── evals/
-  ├── tools/
-  ├── tests/
-  └── .github/
-      └── workflows/
-  ```
-
-  ## 开发与验证
-
-  如果你希望参与项目开发，或在本地检查项目结构与测试，可以克隆仓库：
-
-  ```
-  git clone https://github.com/dxl11/scholarlyops-skills.git
-  
-  cd scholarlyops-skills
-  ```
-
-  环境要求：
-
-  - Python 3.10+
-  - 仓库验证与本地评测使用 Python 标准库。
-  - 使用 Skills 本身没有额外的强制业务运行时要求。
-
-  运行结构验证：
-
-  ```
-  python tools/validate_skills.py
-  ```
-
-  运行仓库单元测试：
-
-  ```
-  python -m unittest discover -s tests -v
-  ```
-
-  运行 manuscript-audit 测试：
-
-  ```
-  python -m unittest discover -s .agents/skills/manuscript-audit/tests -v
-  ```
-
-  运行 defensive-writing-audit 测试：
-
-  ```
-  python -m unittest discover -s .agents/skills/defensive-writing-audit/tests -v
-  ```
-
-  运行合成评测：
-
-  ```
-  python tools/run_evals.py
-  ```
-
-  测试通过只代表对应测试范围内的结果符合预期，不代表所有科研场景都已经验证。
-
-  ## 学术诚信与数据安全
-
-  ScholarlyOps 的设计遵循以下原则：
-
-  - 不得伪造实验结果、统计数据、引用文献或修改记录。
-  - 不得将未经核实的信息标记为已验证。
-  - 不得为了改善表达而改变研究事实或结论强度。
-  - 不应默认覆盖用户原始稿件。
-  - 私有稿件与输出目录应受到 `.gitignore` 等机制保护。
-  - 涉及真实研究材料时，应遵守所在机构、期刊及数据提供方的保密和数据使用要求。
-
-  项目采用以下证据状态：
-
-  | 状态                  | 含义               |
-  | --------------------- | ------------------ |
-  | `verified`            | 已完成相应核验     |
-  | `partially_supported` | 仅获得部分支持     |
-  | `unverified`          | 尚未核实           |
-  | `unsupported`         | 当前证据不支持     |
-  | `conflicting`         | 存在相互冲突的信息 |
-
-  引用核验应区分不同层级：
-
-  **文献存在性 → 元数据准确性 → 内容是否支持主张 → 引用是否适合当前论证。**
-
-  一条真实存在的参考文献，不代表它一定支持当前句子的论点。
-
-  安全问题请参阅 [SECURITY.md](SECURITY.md)。
-
-  ## 贡献与未来方向
-
-  ScholarlyOps 希望逐步建立一套开放、可复用、可验证的科研工作流工具。
-
-  欢迎参与以下方向：
-
-  - 改进现有 Skills 的指令与工作流。
-  - 补充真实或经过脱敏处理的测试案例。
-  - 完善中英文科研写作规则。
-  - 改进确定性检查脚本与语义评测体系。
-  - 验证不同 Agent 环境中的安装和加载兼容性。
-  - 提出新的科研工作流模块。
-
-  贡献前请阅读：
-
-  [CONTRIBUTING.md](CONTRIBUTING.md)
-
-  项目规划与未解决问题：
-
-  - [产品规格](docs/PRODUCT_SPEC.md)
-  - [开发路线图](docs/ROADMAP.md)
-  - [待决策事项](docs/decisions/open-questions.md)
-  - [更新日志](CHANGELOG.md)
-
-  <div align="center">
-
-  ## 让 AI 成为科研工作的可靠协作者，而不是证据的替代品。
-
-  ScholarlyOps 希望帮助研究者减少重复劳动，把更多精力留给真正重要的事情：
-
-  **提出问题、理解证据、形成判断，并对自己的研究负责。**
-
-  [官方网站](https://ailwb.com/) · [GitHub Repository](https://github.com/dxl11/scholarlyops-skills)
-
-  <sub>ScholarlyOps · Evidence-Centered Academic Research Workflows</sub>
-
-  </div>
+</div>
