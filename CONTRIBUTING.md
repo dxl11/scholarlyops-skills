@@ -17,8 +17,8 @@
 
 ## 开发环境
 
-- Python 3.10+（验证与测试仅标准库）
-- Node.js 18+（可选；用于 `npx skills` 验证发现/安装）
+- Python 3.10+（仓库验证与既有 Skill 测试仅标准库）
+- Node.js 18+（可选；用于 `npx skills` 验证发现/安装；`research-presentation` 生成 PPTX 时需要，并在该 Skill 目录执行 `npm install`）
 - Cursor 或其他兼容 Agent（可选）
 
 ```bash
@@ -26,6 +26,7 @@ python tools/validate_skills.py
 python -m unittest discover -s tests -v
 python -m unittest discover -s .agents/skills/manuscript-audit/tests -v
 python -m unittest discover -s .agents/skills/defensive-writing-audit/tests -v
+python -m unittest discover -s .agents/skills/research-presentation/tests -v
 python tools/run_evals.py
 npx skills add . --list
 ```

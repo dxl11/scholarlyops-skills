@@ -1,0 +1,18 @@
+{
+  "name": "scholarlyops-research-presentation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Evidence-grounded academic presentation generator for ScholarlyOps. Repository license is undetermined; pptxgenjs is MIT.",
+  "main": "scripts/build_presentation.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build_presentation.js",
+    "test": "node scripts/build_presentation.js --help"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  }
+}

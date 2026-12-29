@@ -29,6 +29,7 @@
 - 论文一致性审计（示范重点）
 - 审稿意见回复映射
 - 防御性写作审计（不改变科学含义）
+- 基于科研证据的学术演示文稿生成与质量审计
 - 仓库级结构验证与合成评测
 
 **范围外（近期不做或不声称已完成）**
@@ -50,6 +51,7 @@
 | `manuscript-audit` | 分级审计报告；程序可检项优先脚本化 | 擅自改写并覆盖原稿 |
 | `review-response` | 意见拆分与修改/证据/状态关联 | 声称未完成实验或修改已完成 |
 | `defensive-writing-audit` | 识别不必要防御措辞；保护科学谨慎、统计/设计/因果/范围/局限与引用 | 把 may/suggest 直接禁用；抬高证据强度；判断 AI 生成；覆盖原稿 |
+| `research-presentation` | 生成可编辑、证据可追溯的学术 PPT，并做分层 QA | 编造数据；从图片估数；把生成成功写成 QA 通过；覆盖用户文件 |
 
 ## 5. 学术完整性（权威摘要）
 
@@ -101,9 +103,11 @@ research-context ──► literature-search（可选）──► evidence-writi
                               manuscript-audit ◄─────┘
                                      │
                               review-response（可独立）
+                                     │
+                         research-presentation（可独立）
 ```
 
-各 Skill 可独立安装。推荐流水线：上下文 →（检索策略）→ 写作 →（防御性写作审计）→ 一致性审计 → 审稿回复。
+各 Skill 可独立安装。推荐流水线：上下文 →（检索策略）→ 写作 →（防御性写作审计）→ 一致性审计 → 审稿回复。需要汇报时，再把已有材料交给 `research-presentation`。
 
 ## 9. 成熟度
 
@@ -113,10 +117,10 @@ research-context ──► literature-search（可选）──► evidence-writi
 | Beta | 主路径已测；限制已公开 |
 | Stable | 公开评测、关键错误门槛与真实任务验证均有记录 |
 
-当前六 Skill 均为 **Draft**。
+当前七个 Skill 均为 **Draft**。
 
 ## 10. 已完成 vs 未实现
 
-**已完成（骨架与示范级）**：中英文文档、六 Skill Draft（含 `literature-search` 与 `defensive-writing-audit`）、`manuscript-audit` 合成评测与检查脚本、`literature-search` 合成案例（语义待人工）、`defensive-writing-audit` Skill 内合成夹具、仓库验证器与 CI 工作流入口。
+**已完成（骨架与示范级）**：中英文文档、七个 Skill Draft（含 `literature-search`、`defensive-writing-audit` 与 `research-presentation`）、`manuscript-audit` 合成评测与检查脚本、`literature-search` 合成案例（语义待人工）、`defensive-writing-audit` 与 `research-presentation` 的 Skill 内合成夹具、仓库验证器与 CI 工作流入口。
 
-**未实现**：正式许可证与公开发布、Beta/Stable 升级、真实稿件验证记录、付费文献 API 集成、`literature-search` 有效盲测与大规模真实库执行记录、绘图/统计扩展 Skill。
+**未实现**：正式许可证与公开发布、Beta/Stable 升级、真实稿件验证记录、付费文献 API 集成、`literature-search` 有效盲测与大规模真实库执行记录、`research-presentation` 的原生 OMML 与默认环境中的 LibreOffice 视觉闭环。

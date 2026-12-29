@@ -30,6 +30,15 @@ python .agents/skills/defensive-writing-audit/scripts/run_case_eval.py
 
 这些夹具指标只描述封闭合成集，不是真实稿件准确率。`tools/run_evals.py` 当前不评分该 Skill。
 
+`research-presentation` 的合成测试与三个示例项目放在 Skill 目录内：
+
+```text
+.agents/skills/research-presentation/tests/
+.agents/skills/research-presentation/examples/
+```
+
+示例中的医学、计算机与自然科学数字均为 synthetic，不得当作真实实验结果。`tools/run_evals.py` 当前不评分该 Skill。
+
 ## 案例 mode
 
 | mode | 含义 | 本地运行器行为 |

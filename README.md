@@ -12,7 +12,7 @@
 
 `事实保真` · `证据可追溯` · `修改可审计` · `工作流可测试`
 
-**当前状态：六个 Skill 均为 Draft。** 流程与边界已经写清，并配有本地结构验证与合成评测；尚未达到 Beta / Stable。
+**当前状态：七个 Skill 均为 Draft。** 流程与边界已经写清，并配有本地结构验证与合成评测；尚未达到 Beta / Stable。
 
 </div>
 
@@ -20,7 +20,7 @@
 
 **目录**
 
-[项目初心](#项目初心) · [项目定位](#项目定位) · [科研工作流](#科研工作流) · [六个 Skill](#六个-skill) · [设计原则](#设计原则) · [安装](#安装) · [使用示例](#使用示例) · [项目状态](#项目状态) · [开发与验证](#开发与验证) · [学术诚信](#学术诚信与数据安全) · [贡献与文档](#贡献与文档)
+[项目初心](#项目初心) · [项目定位](#项目定位) · [科研工作流](#科研工作流) · [七个 Skill](#七个-skill) · [Research Presentation](#research-presentation) · [设计原则](#设计原则) · [安装](#安装) · [使用示例](#使用示例) · [项目状态](#项目状态) · [开发与验证](#开发与验证) · [学术诚信](#学术诚信与数据安全) · [贡献与文档](#贡献与文档)
 
 ## 项目初心
 
@@ -44,7 +44,7 @@ ScholarlyOps 是一套**模块化、证据导向的 AI Agent Skills 工具包**�
 
 每个 Skill 对应一类具体任务，可以单独安装，也可以按科研阶段组合使用。权威源码位于 [`.agents/skills/`](.agents/skills/)。品牌与元数据以 [`project.json`](project.json) 为准。
 
-它当前覆盖六条工作流：
+它当前覆盖七条工作流：
 
 | 科研阶段 | Skill | 核心任务 |
 | --- | --- | --- |
@@ -54,15 +54,16 @@ ScholarlyOps 是一套**模块化、证据导向的 AI Agent Skills 工具包**�
 | 论文审查 | [`manuscript-audit`](.agents/skills/manuscript-audit/) | 检查跨章节一致性与证据风险 |
 | 表达校准 | [`defensive-writing-audit`](.agents/skills/defensive-writing-audit/) | 识别不必要的防御性措辞，同时保留科学谨慎 |
 | 审稿修改 | [`review-response`](.agents/skills/review-response/) | 拆分审稿意见，并关联修改、证据与回复状态 |
+| 学术汇报 | [`research-presentation`](.agents/skills/research-presentation/) | 把论文与数据做成证据可追溯的可编辑学术 PPT |
 
 项目要解决的，不是“让 AI 写得更多”，而是让科研工作中的每一步更容易回到材料、更容易复查、更容易交代改了什么。
 
 ## 科研工作流
 
-下图给出一条常见路径。六个 Skill 都可以单独使用；图中的顺序表示衔接关系，不表示每次任务都必须从头跑到尾。
+下图给出一条常见路径。七个 Skill 都可以单独使用；图中的顺序表示衔接关系，不表示每次任务都必须从头跑到尾。示意图仍是加入 `research-presentation` 之前的六 Skill 快照，文字清单以本节表格为准。
 
 <p align="center">
-  <img src="assets/readme-workflow-overview.png" alt="ScholarlyOps 六个 Skill 的科研工作流总览" width="920" />
+  <img src="assets/readme-workflow-overview.png" alt="ScholarlyOps 科研工作流总览（示意图仍为六 Skill 快照）" width="920" />
 </p>
 
 衔接时通常传递这些内容：
@@ -73,15 +74,16 @@ ScholarlyOps 是一套**模块化、证据导向的 AI Agent Skills 工具包**�
 - `manuscript-audit` → `defensive-writing-audit` / `review-response`：分级问题、位置与待确认项
 - `defensive-writing-audit` → 作者复核：保留项、修改建议与新输出文件
 - `review-response` → 作者决定：意见映射、回复草稿与未完成事项
+- 上述材料 → `research-presentation`：生成可追溯学术 PPT；若共享文件不存在，该 Skill 仍可独立工作
 
 无论走到哪一步，默认都生成新文件或报告，不覆盖原稿。最终判断权属于研究者。
 
-## 六个 Skill
+## 七个 Skill
 
-六个 Skill 使用同一套展示规范：适用场景、主要产出、明确不做的事、与其他模块的关系，以及当前成熟度。全部为 **Draft**。
+七个 Skill 使用同一套展示规范：适用场景、主要产出、明确不做的事、与其他模块的关系，以及当前成熟度。全部为 **Draft**。示意图仍是六 Skill 快照。
 
 <p align="center">
-  <img src="assets/readme-skill-map.png" alt="六个 Skill 的职责与能力边界" width="920" />
+  <img src="assets/readme-skill-map.png" alt="Skill 职责与能力边界（示意图仍为六 Skill 快照）" width="920" />
 </p>
 
 ### 01 · research-context
@@ -187,6 +189,61 @@ python scripts/run_workflow.py --mode Audit --input <file>
 | 衔接 | 可引用 `manuscript-audit` 报告和研究上下文 |
 | 入口 | [`.agents/skills/review-response/`](.agents/skills/review-response/) |
 
+### 07 · research-presentation
+
+**基于科研证据的学术演示文稿生成与质量审计** · Draft
+
+把论文、研究数据、文献、实验结果和研究报告，转成科学准确、证据可追溯、可编辑、可复查的 PowerPoint。它按文献汇报、组会、会议、开题、进展、答辩和基金汇报使用不同叙事，而不是只改标题。科研 PPT 不等于商业 PPT：不能为了版式改写事实、统计结果、实验图或结论。
+
+| 项 | 说明 |
+| --- | --- |
+| 适用 | 需要从科研材料生成可编辑学术演示文稿，并保留证据与 QA 记录 |
+| 产出 | PPTX、大纲、演讲者备注、证据台账、QA 报告、source JSON；渲染工具可用时另附预览 |
+| 不做 | 编造数据或引用；从图片像素估数；未执行渲染时声称视觉 QA 通过；覆盖用户文件 |
+| 衔接 | 可读取其他 Skill 产出的用户文件；没有这些文件时仍可独立工作 |
+| 入口 | [`.agents/skills/research-presentation/`](.agents/skills/research-presentation/) |
+
+## Research Presentation
+
+`research-presentation` 的定位是 Evidence-grounded Academic Presentation Generation。
+
+支持的场景：Journal Club、课题组组会、学术会议、开题报告、研究进展、学位论文答辩、科研项目申请汇报。用户未指定场景时，系统会推断默认场景并明确告知。
+
+核心能力：多格式摄取、研究理解、证据台账、Ghost Deck、固定学术布局、可编辑 PPTX、演讲者备注、隐藏备用页、五层 QA、人工修改保护。
+
+输入：PDF、DOCX、Markdown、TXT、XLSX、CSV、PNG、JPG、JPEG、SVG、已有 PPTX。
+
+输出：可编辑 PPTX、幻灯片大纲、备注、证据台账、QA 报告、接触印相或未渲染说明、source JSON，以及可选 PDF 预览。
+
+证据追踪：使用 `SRC-` / `EVD-` / `CLM-` / `SLD-` / `AUD-`。`verified` 只表示已在所给材料中定位，不等于独立科学验证。
+
+自动 QA：L1 内容、L2 科学、L3 结构、L4 版式估计、L5 人工清单。PPTX 生成成功不等于 QA 通过。LibreOffice 不可用时，视觉渲染记为未执行。
+
+安装：先安装该 Skill，再在 Skill 目录执行 `npm install`。生成 PPTX 需要 Node.js 18+ 与 Python 3.10+。
+
+使用示例：
+
+```text
+Generate an academic presentation from this research paper.
+```
+
+```text
+Create a journal club presentation with critical appraisal.
+```
+
+```text
+Create a research progress presentation using my experimental results.
+```
+
+在 Skill 安装目录可运行：
+
+```bash
+npm install
+python scripts/run_pipeline.py --input examples/medical-research --outdir ./presentation_out --scenario journal-club
+```
+
+示例数据均为 synthetic，不是真实实验结果。详见 [`.agents/skills/research-presentation/`](.agents/skills/research-presentation/)。
+
 ## 设计原则
 
 ScholarlyOps 把学术可靠性放在语言流畅度之前。
@@ -214,13 +271,14 @@ ScholarlyOps 把学术可靠性放在语言流畅度之前。
 仓库：https://github.com/dxl11/scholarlyops-skills
 权威路径：.agents/skills/
 
-六个 Skills（请先列出并让我选择全部或指定若干）：
+七个 Skills（请先列出并让我选择全部或指定若干）：
 1. research-context
 2. literature-search
 3. evidence-writing
 4. manuscript-audit
 5. review-response
 6. defensive-writing-audit
+7. research-presentation
 
 要求：
 1. 识别当前 Agent 名称与操作系统（Windows / macOS / Linux）。
@@ -251,7 +309,7 @@ npx skills list --global
 当前不能宣称的安装能力：
 
 - 本仓库尚未提供已验证的 Cursor / Claude 官方 Marketplace 插件包。
-- 本地 `npx skills add . --list` 当前可列出 6 个 Skill；这只说明本地发现成功，不等于远程安装或 IDE 加载已经验证。
+- 本地 `npx skills add . --list` 当前可列出 7 个 Skill，其中包括 `research-presentation`。这只说明本地发现成功，不等于远程安装或 IDE 加载已经验证。
 - Cursor IDE `/` 加载仍待用户 smoke-test。
 - Codex 与 Claude Code 的端到端安装，文档已核对，本环境未实测。
 
@@ -298,11 +356,32 @@ npx skills list --global
 
 无语义模型时，Verify 的总体状态应为 `NOT_VERIFIED`，不能把未执行的模型检查写成通过。
 
+### 示例四：生成学术演示文稿
+
+适用：[`research-presentation`](.agents/skills/research-presentation/)
+
+1. 提供论文、数据表或研究报告副本，并说明场景、时长和语言。
+2. 启用该 Skill，先得到证据台账和 Ghost Deck。
+3. 生成可编辑 PPTX，并阅读 QA 报告中未执行的检查。
+4. 保留原始材料与新输出目录，不覆盖已有文件。
+
+```text
+Generate an academic presentation from this research paper.
+```
+
+```text
+Create a journal club presentation with critical appraisal.
+```
+
+```text
+Create a research progress presentation using my experimental results.
+```
+
 ## 项目状态
 
 > 本项目处于开发中。下列信息用于说明当前能力边界，不表示已经正式发布或获得认证。
 
-六个 Skill 均为 **Draft**：工作流、职责边界和本地检查已经建立，但还没有完成大规模真实论文验证，也没有完成真实数据库检索的规模化执行验证。
+七个 Skill 均为 **Draft**：工作流、职责边界和本地检查已经建立，但还没有完成大规模真实论文验证，也没有完成真实数据库检索的规模化执行验证。
 
 | Skill | 状态 | 主要待验证事项 |
 | --- | --- | --- |
@@ -312,6 +391,7 @@ npx skills list --global
 | `manuscript-audit` | Draft | 真实论文盲测与语义审计能力 |
 | `defensive-writing-audit` | Draft | 真实稿件标注集与语义保护能力 |
 | `review-response` | Draft | 真实审稿意见处理效果 |
+| `research-presentation` | Draft | 真实论文演示、复杂 PDF 与渲染后视觉 QA |
 
 ### 已知限制
 
@@ -319,6 +399,7 @@ npx skills list --global
 - 合成案例不能替代真实场景评测。`tools/run_evals.py` 只自动评分 `manuscript-audit` 的确定性脚本案例；`agent_semantic` 案例会 skip，不记为通过。
 - `literature-search` 的仓库级案例全部为语义案例，本地运行器不执行。
 - `defensive-writing-audit` 的夹具放在 Skill 目录内，`tools/run_evals.py` 当前不评分该 Skill。
+- `research-presentation` 的测试与示例放在 Skill 目录内。LibreOffice 未安装时，不得把渲染或视觉 QA 记为通过。原生 OMML 公式尚未实现。
 - 部分脚本只能做确定性或启发式检查，不能独立完成复杂语义判断。
 - 程序测试通过，不等于论文审计能力已经充分验证。
 - 文献 API、自动投稿等能力尚未实现，只列于 [路线图](docs/ROADMAP.md)。
@@ -347,8 +428,9 @@ cd scholarlyops-skills
 
 环境要求：
 
-- 使用 Skill：兼容的 Agent 环境，优先 Cursor；Skill 本身没有额外的强制业务运行时。
+- 使用 Skill：兼容的 Agent 环境，优先 Cursor。除 `research-presentation` 外，Skill 本身没有额外的强制业务运行时。
 - 运行仓库验证与本地评测：Python **3.10+**，仅标准库。
+- `research-presentation` 生成 PPTX 另需 Node.js 18+，并在该 Skill 目录执行 `npm install`。
 - 可选：Node.js 18+，用于 `npx skills` 发现与安装验证。
 
 ```bash
@@ -356,6 +438,7 @@ python tools/validate_skills.py
 python -m unittest discover -s tests -v
 python -m unittest discover -s .agents/skills/manuscript-audit/tests -v
 python -m unittest discover -s .agents/skills/defensive-writing-audit/tests -v
+python -m unittest discover -s .agents/skills/research-presentation/tests -v
 python tools/run_evals.py
 npx skills add . --list
 ```
@@ -381,7 +464,8 @@ scholarlyops-skills/
 │   ├── evidence-writing/
 │   ├── manuscript-audit/
 │   ├── defensive-writing-audit/
-│   └── review-response/
+│   ├── review-response/
+│   └── research-presentation/
 ├── docs/                        # 产品、架构、安装、决策
 ├── evals/                       # 合成评测案例
 ├── tools/                       # validate_skills.py / run_evals.py

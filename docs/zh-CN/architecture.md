@@ -4,7 +4,7 @@
 
 ## 1. 产品目标与非目标
 
-**目标**：以科研证据为核心，提供可扩展、可独立安装、可测试的 Agent Skills，覆盖材料整理、文献检索策略、证据写作、全文审计、防御性写作审计、审稿回复等任务。
+**目标**：以科研证据为核心，提供可扩展、可独立安装、可测试的 Agent Skills，覆盖材料整理、文献检索策略、证据写作、全文审计、防御性写作审计、审稿回复、学术演示文稿等任务。
 
 **非目标**：替代研究者的科学判断；无人复核的自动发表；虚构实验结果；未授权复制第三方 Skills 仓库。
 
@@ -22,6 +22,7 @@
 | `manuscript-audit` | 检查跨章节一致性与证据风险 | 用户只要生成全新无关章节 |
 | `defensive-writing-audit` | 识别不必要的防御性写作，并判断能否在不改科学含义的情况下删改 | 用户要核验引用、复核统计，或判断文本是否由 AI 生成 |
 | `review-response` | 处理审稿意见与回复草稿 | 用户尚未提供任何审稿意见 |
+| `research-presentation` | 把论文、数据或研究报告做成可追溯的学术 PPT | 用户只要商业路演美化，或要求编造未提供的结果 |
 
 ## 4. 共享规范与独立 Skill
 
@@ -42,6 +43,8 @@
 `manuscript-audit` 将数值/单位等可确定差异优先交给 `scripts/`；因果表述、引文支持性等由模型标注位置与理由，并标为 Needs Review 或相应严重度，禁止无证据的“已确认错误”。
 
 `defensive-writing-audit` 的脚本只产生候选、保护标记、启发式上下文判断和可追溯修改建议。关键词命中不是最终学术判断；模型语义判断未执行时必须声明。科学谨慎、统计限定、因果边界和真实局限必须保留。
+
+`research-presentation` 用 Python 标准库做摄取、证据台账和 QA，用 Node.js + `pptxgenjs` 生成可编辑 PPTX。布局坐标由主题与布局系统决定。LibreOffice 或 Tesseract 缺失时，渲染、视觉 QA 或 OCR 必须标记为未执行。
 
 ## 7. 文件组织
 
@@ -88,7 +91,7 @@
 
 ## 12. 当前实现、规划与限制
 
-**已实现**：文档骨架；六 Skill Draft（含 `literature-search` 与 `defensive-writing-audit`）；`manuscript-audit` 示范脚本与合成案例；`literature-search` 合成案例；`defensive-writing-audit` Skill 内合成夹具；仓库验证器与 CI；`npx skills` 发现与 Cursor 全局落盘验证记录。第六个 Skill 的 CLI 再发现尚未在本阶段重测。
+**已实现**：文档骨架；七个 Skill Draft（含 `literature-search`、`defensive-writing-audit` 与 `research-presentation`）；`manuscript-audit` 示范脚本与合成案例；`literature-search` 合成案例；`defensive-writing-audit` 与 `research-presentation` 的 Skill 内合成夹具；仓库验证器与 CI；`npx skills` 发现与 Cursor 全局落盘验证记录。本地 `npx skills add . --list` 已能发现包括 `research-presentation` 在内的 7 个 Skill；远程安装与 IDE 加载仍待确认。
 
 **规划**：Phase 3–7 见 [ROADMAP.md](../ROADMAP.md)。
 

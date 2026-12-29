@@ -8,6 +8,7 @@
 
 ### Added
 
+- 新 Skill（Draft）：`research-presentation` — 基于科研证据的学术演示文稿生成与质量审计。含多格式摄取、证据台账、七种场景叙事、JSON Schema、可编辑 PPTX、演讲者备注、隐藏备用页、五层 QA 与 Skill 内合成夹具。原生 OMML 与 LibreOffice 视觉渲染未在缺省环境中声称完成。
 - 新 Skill（Draft）：`defensive-writing-audit` — 防御性写作审计。识别不必要防御措辞，保护科学谨慎与证据强度；含分层检测、保守修改、规则级验证与 Skill 内合成夹具。合成指标不得宣传为真实稿件准确率。
 - `defensive-writing-audit` V1.1 加固：D07/D09 不自动修改、C02 按命题范围判断、保护词库补局限变体、Verify 无模型时标记 `NOT_VERIFIED`、Reviewer Response CLI 与 Markdown 报告、人工标注规范。真实标注指标尚未计算。
 - 新 Skill（Draft）：`literature-search` — 文献检索策略规划（Stage 1–7、Strategy Only / Search Assisted、分库检索式参考、10 个合成评测案例）。

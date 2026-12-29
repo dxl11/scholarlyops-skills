@@ -79,6 +79,7 @@ class TestRepoValidation(unittest.TestCase):
             "review-response",
             "literature-search",
             "defensive-writing-audit",
+            "research-presentation",
         ):
             self.assertTrue((skills / name / "SKILL.md").is_file(), name)
 

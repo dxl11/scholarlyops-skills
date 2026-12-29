@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholarlyops.local/schemas/evidence.schema.json",
+  "title": "Research Presentation Evidence Ledger",
+  "type": "object",
+  "required": ["sources", "evidence", "claims", "mappings"],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "path", "status"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "path": { "type": "string" },
+          "media_type": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["parsed", "partial", "failed", "ocr_unavailable"]
+          },
+          "pdf_kind": {
+            "type": "string",
+            "enum": ["native", "scanned", "mixed", "unknown", "not_pdf"]
+          },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "source_id", "kind", "text", "status"],
+        "properties": {
+          "evidence_id": { "type": "string" },
+          "source_id": { "type": "string" },
+          "kind": { "type": "string" },
+          "text": { "type": "string" },
+          "value": {},
+          "unit": { "type": "string" },
+          "page": {},
+          "table_id": { "type": "string" },
+          "figure_id": { "type": "string" },
+          "locator": { "type": "string" },
+          "figure_origin": {
+            "type": "string",
+            "enum": [
+              "original_figure",
+              "reconstructed_figure",
+              "newly_generated_figure",
+              "image_derived"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "partially_supported",
+              "unverified",
+              "unsupported",
+              "conflicting"
+            ]
+          },
+          "verification_scope": { "type": "string" }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "text", "status"],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "text": { "type": "string" },
+          "claim_type": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "partially_supported",
+              "unverified",
+              "unsupported",
+              "conflicting"
+            ]
+          },
+          "evidence_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "evidence_ids"],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "evidence_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

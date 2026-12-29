@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scholarlyops.local/schemas/presentation.schema.json",
+  "title": "Research Presentation",
+  "type": "object",
+  "required": ["metadata", "slides"],
+  "additionalProperties": true,
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["title", "language", "presentation_type", "theme"],
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "language": { "type": "string", "enum": ["zh", "en", "zh-en"] },
+        "audience": { "type": "string" },
+        "presentation_type": {
+          "type": "string",
+          "enum": [
+            "journal-club",
+            "group-meeting",
+            "conference",
+            "proposal",
+            "progress",
+            "thesis-defense",
+            "grant"
+          ]
+        },
+        "duration_minutes": { "type": "number" },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "academic-minimal",
+            "scientific-modern",
+            "medical-research",
+            "engineering-technical",
+            "conference-presentation"
+          ]
+        },
+        "default_scenario_inferred": { "type": "boolean" },
+        "synthetic": { "type": "boolean" },
+        "authors": { "type": "string" }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "slide_id",
+          "title",
+          "takeaway",
+          "layout",
+          "speaker_notes"
+        ],
+        "properties": {
+          "slide_id": { "type": "string" },
+          "title": { "type": "string" },
+          "takeaway": { "type": "string" },
+          "objective": { "type": "string" },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "title",
+              "section-divider",
+              "research-background",
+              "research-gap",
+              "research-question",
+              "study-design",
+              "methodology",
+              "workflow",
+              "results-chart",
+              "results-table",
+              "image-comparison",
+              "figure-analysis",
+              "literature-comparison",
+              "discussion",
+              "limitations",
+              "conclusion",
+              "references",
+              "qa"
+            ]
+          },
+          "hidden": { "type": "boolean" },
+          "key_content": { "type": "array", "items": { "type": "string" } },
+          "text_blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "text": { "type": "string" },
+                "role": { "type": "string" }
+              }
+            }
+          },
+          "charts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["chart_type", "origin"],
+              "properties": {
+                "chart_type": {
+                  "type": "string",
+                  "enum": [
+                    "bar",
+                    "line",
+                    "scatter",
+                    "box",
+                    "forest",
+                    "kaplan-meier",
+                    "heatmap"
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "original_figure",
+                    "reconstructed_figure",
+                    "newly_generated_figure",
+                    "image_derived"
+                  ]
+                },
+                "title": { "type": "string" },
+                "categories": { "type": "array" },
+                "series": { "type": "array" },
+                "points": { "type": "array" },
+                "rows": { "type": "array" },
+                "note": { "type": "string" }
+              }
+            }
+          },
+          "tables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["headers", "rows"],
+              "properties": {
+                "headers": { "type": "array" },
+                "rows": { "type": "array" },
+                "caption": { "type": "string" }
+              }
+            }
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "origin"],
+              "properties": {
+                "path": { "type": "string" },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "original_figure",
+                    "reconstructed_figure",
+                    "newly_generated_figure",
+                    "image_derived"
+                  ]
+                },
+                "caption": { "type": "string" },
+                "alt": { "type": "string" }
+              }
+            }
+          },
+          "diagrams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["diagram_type", "nodes"],
+              "properties": {
+                "diagram_type": {
+                  "type": "string",
+                  "enum": ["flowchart", "roadmap", "concept-model", "workflow"]
+                },
+                "nodes": { "type": "array" },
+                "edges": { "type": "array" }
+              }
+            }
+          },
+          "formulas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "text": { "type": "string" },
+                "render_mode": {
+                  "type": "string",
+                  "enum": ["editable-text", "image-fallback"]
+                }
+              }
+            }
+          },
+          "evidence_ids": { "type": "array", "items": { "type": "string" } },
+          "source_refs": { "type": "array", "items": { "type": "string" } },
+          "speaker_notes": {
+            "type": "object",
+            "required": ["goal", "script", "sources"],
+            "properties": {
+              "goal": { "type": "string" },
+              "script": { "type": "string" },
+              "caveats": { "type": "string" },
+              "sources": { "type": "string" },
+              "emphasize": { "type": "string" },
+              "transition_prev": { "type": "string" },
+              "transition_next": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

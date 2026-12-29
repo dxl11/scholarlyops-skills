@@ -20,6 +20,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Validate skills and docs
         run: python tools/validate_skills.py
 
@@ -31,6 +36,14 @@ jobs:
 
       - name: defensive-writing-audit script tests
         run: python -m unittest discover -s .agents/skills/defensive-writing-audit/tests -v
+
+      - name: Install research-presentation renderer
+        working-directory: .agents/skills/research-presentation
+        run: npm install
+
+      - name: research-presentation script tests
+        working-directory: .agents/skills/research-presentation
+        run: python -m unittest discover -s tests -v
 
       - name: Local manuscript-audit evals (deterministic only)
         run: python tools/run_evals.py

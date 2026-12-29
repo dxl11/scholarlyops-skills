@@ -9,7 +9,7 @@
 仓库：[`https://github.com/dxl11/scholarlyops-skills`](https://github.com/dxl11/scholarlyops-skills)  
 权威源码（单一来源）：`.agents/skills/<skill-name>/`（含 `SKILL.md`、`references/`、`scripts/`、`examples/` 等）
 
-六个 Skills：`research-context` · `literature-search` · `evidence-writing` · `manuscript-audit` · `review-response` · `defensive-writing-audit`（均为 **Draft**）
+七个 Skills：`research-context` · `literature-search` · `evidence-writing` · `manuscript-audit` · `review-response` · `defensive-writing-audit` · `research-presentation`（均为 **Draft**）
 
 ---
 
@@ -25,13 +25,14 @@
 仓库：https://github.com/dxl11/scholarlyops-skills
 权威路径：.agents/skills/
 
-六个 Skills（请先列出并让我选择全部或指定若干）：
+七个 Skills（请先列出并让我选择全部或指定若干）：
 1. research-context
 2. literature-search
 3. evidence-writing
 4. manuscript-audit
 5. review-response
 6. defensive-writing-audit
+7. research-presentation
 
 要求：
 1. 识别当前 Agent 名称与操作系统（Windows / macOS / Linux）。
@@ -48,7 +49,7 @@
 
 | 步骤 | 说明 |
 |------|------|
-| 列清单 | 展示 6 个 Skill，确认「全部」或子集 |
+| 列清单 | 展示 7 个 Skill，确认「全部」或子集 |
 | 选路径 | 按下方「各 Agent 已核实路径」选择 |
 | 防覆盖 | 目标已存在 → 询问后再决定跳过/备份/覆盖 |
 | 核实 | 报告落盘路径；提醒用户重启或重新打开会话后再测加载 |
@@ -185,6 +186,7 @@ ls -la ~/.agents/skills ~/.cursor/skills ~/.claude/skills ~/.codex/skills 2>/dev
 | 卸载 | `npx skills remove …`；或手动删除对应用户级 Skill 文件夹（先确认路径） |
 | manuscript-audit 脚本 | 需 Python 3.10+；在**安装目录**下运行 `scripts/` |
 | defensive-writing-audit 脚本 | 需 Python 3.10+；在**安装目录**下运行 `scripts/` |
+| research-presentation 脚本 | 需 Python 3.10+ 与 Node.js 18+；在**安装目录**执行 `npm install` 后再运行 `scripts/` |
 | 安全 | 不把密钥写入 Skill 文件；不运行来路不明的安装脚本；`npx`/`git` 仅指向你信任的仓库 |
 
 ---
@@ -207,6 +209,7 @@ python tools/validate_skills.py
 |------|------|
 | 本地 `.agents/skills/` 含 5 个 Skill；`npx skills add . --list` | 维护环境曾验证 |
 | 本地新增 `defensive-writing-audit` 后的 CLI 再发现 | **本阶段未重测** |
+| 本地新增 `research-presentation` 后的 CLI 再发现 | 本地 `npx skills add . --list` 已列出 7 个 Skill；远程安装与 IDE 加载仍待确认 |
 | Cursor 全局落盘（CLI `--copy`） | 此前对 `manuscript-audit` 验证过；非本阶段重测 |
 | Cursor IDE `/` 加载 | **待用户** smoke-test |
 | Codex `$skill-installer` + 本仓库 URL | **文档已核对**；**本环境未实测** |

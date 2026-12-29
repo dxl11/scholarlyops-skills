@@ -30,7 +30,7 @@ Academic Research Workflow Skills — an extensible set of evidence-grounded AI 
 
 ScholarlyOps is not a loose pile of prompts. It is an **Agent Skills** kit for the research lifecycle. It turns “make it sound more academic” into executable evidence constraints: link claims to materials when possible, keep edits traceable, report consistency issues with severity, and map reviewer comments to concrete actions.
 
-Six core workflows are available today:
+Seven core workflows are available today:
 
 | Need | Skill | What it does |
 |------|-------|--------------|
@@ -40,8 +40,9 @@ Six core workflows are available today:
 | Abstract, body, captions, and conclusions disagree | [`manuscript-audit`](.agents/skills/manuscript-audit/) | Consistency and evidence-risk audit (including runnable heuristic script checks) |
 | Review comments hard to track | [`review-response`](.agents/skills/review-response/) | Splits comments and links edits, evidence, and status |
 | Excess disclaimers, stacked hedges, or self-undermining tone | [`defensive-writing-audit`](.agents/skills/defensive-writing-audit/) | Finds unnecessary defensive writing and proposes traceable edits without changing scientific meaning |
+| Papers or data that must become a traceable academic talk | [`research-presentation`](.agents/skills/research-presentation/) | Builds editable, evidence-grounded research presentations and QA reports |
 
-All six skills are currently **Draft**: workflows and boundaries are defined, with structural validation and synthetic evals. None are Beta/Stable, and **large-scale real-manuscript / live-database validation has not been completed**.
+All seven skills are currently **Draft**: workflows and boundaries are defined, with structural validation and synthetic evals. None are Beta/Stable, and **large-scale real-manuscript / live-database validation has not been completed**.
 
 ## Problems it addresses
 
@@ -69,6 +70,7 @@ ScholarlyOps responds with checkable practice:
 | [`manuscript-audit`](.agents/skills/manuscript-audit/) | Cross-section consistency; heuristic numeric/unit checks plus semantic review guidance | Draft |
 | [`review-response`](.agents/skills/review-response/) | Split comments; map edits, evidence, status, and author decisions | Draft |
 | [`defensive-writing-audit`](.agents/skills/defensive-writing-audit/) | Separate necessary scientific caution from empty defensive wording; never overwrite originals by default | Draft |
+| [`research-presentation`](.agents/skills/research-presentation/) | Evidence-grounded academic PPT generation with claim tracing and QA | Draft |
 
 Maturity levels are defined in the [Product Spec](docs/PRODUCT_SPEC.md): `Draft` / `Beta` / `Stable`. No skill is beyond Draft today.
 
@@ -77,6 +79,35 @@ Maturity levels are defined in the [Product Spec](docs/PRODUCT_SPEC.md): `Draft`
 `manuscript-audit` local scripts can detect some **literal numeric conflicts** and **unit-token conflicts**, and can tolerate format/rounding differences within configured bounds. That is **not** a full scientific semantic auditor and does not replace author or expert judgment.
 
 `defensive-writing-audit` handles unnecessary defensive wording only. It does not ban `may` / `suggest`, does not strengthen scientific claims, and does not judge whether text is AI-generated. Evidence sufficiency remains with `evidence-writing`; cross-section consistency remains with `manuscript-audit`.
+
+## Research Presentation
+
+`research-presentation` is an evidence-grounded academic presentation system, not a commercial slide generator. It turns papers, data, and research notes into editable PowerPoint decks whose claims stay tied to source loci.
+
+Supported scenarios: journal club, group meeting, conference talk, thesis proposal, progress report, thesis defense, and grant presentation. Each scenario uses a different narrative. If the user does not name a scenario, the skill infers a default and says so.
+
+Inputs: PDF, DOCX, Markdown, TXT, XLSX, CSV, PNG, JPG, JPEG, SVG, and existing PPTX.  
+Outputs: editable PPTX, outline, speaker notes, evidence ledger, QA report, contact sheet or an explicit not-rendered note, source JSON, and optional PDF preview.
+
+Evidence IDs use `SRC-` / `EVD-` / `CLM-` / `SLD-` / `AUD-`. A `verified` flag means the span was located in the supplied source, not that the science was independently confirmed.
+
+QA has five layers: content, scientific, structural, layout estimate, and human review. A generated PPTX is not a QA pass. If LibreOffice is missing, visual render stays `not_executed`.
+
+Install the skill, then run `npm install` in the skill directory. PPTX generation needs Node.js 18+ and Python 3.10+.
+
+```text
+Generate an academic presentation from this research paper.
+```
+
+```text
+Create a journal club presentation with critical appraisal.
+```
+
+```text
+Create a research progress presentation using my experimental results.
+```
+
+Example numbers in the skill fixtures are synthetic and are not real experimental results.
 
 ## Quick start (preferred: ask your Agent to install)
 
@@ -88,7 +119,7 @@ One natural-language prompt is **not guaranteed** on every Agent—see the [inst
 Please install ScholarlyOps skills.
 Repository: https://github.com/dxl11/scholarlyops-skills
 Canonical path: .agents/skills/
-Six skills: research-context, literature-search, evidence-writing, manuscript-audit, review-response, defensive-writing-audit.
+Seven skills: research-context, literature-search, evidence-writing, manuscript-audit, review-response, defensive-writing-audit, research-presentation.
 List them first and let me choose all or a subset; prefer this Agent’s official install path; install user-global; ask before overwriting; report paths and how to verify loading; if blocked, explain and point to CLI/docs alternatives.
 ```
 
@@ -130,6 +161,25 @@ Synthetic cases: [`evals/cases/manuscript-audit/`](evals/cases/manuscript-audit/
 
 Skill-local synthetic fixtures: [`.agents/skills/defensive-writing-audit/tests/fixtures/cases.json`](.agents/skills/defensive-writing-audit/tests/fixtures/cases.json). Fixture metrics are not real-manuscript accuracy.
 
+### Example (`research-presentation`)
+
+1. Work on copies of the paper, tables, or notes.
+2. Enable `research-presentation` and state the audience, duration, and language if known.
+3. Review the ghost deck, evidence ledger, PPTX, and QA report.
+4. Treat unexecuted render or OCR checks as unexecuted.
+
+```text
+Generate an academic presentation from this research paper.
+```
+
+```text
+Create a journal club presentation with critical appraisal.
+```
+
+```text
+Create a research progress presentation using my experimental results.
+```
+
 ## Project status and known limits
 
 > This project is **under development**. The notes below are not a formal release or certification claim.
@@ -137,6 +187,7 @@ Skill-local synthetic fixtures: [`.agents/skills/defensive-writing-audit/tests/f
 - All skills are **Draft**; no large-scale real-paper / live-database validation yet.
 - `literature-search` synthetic cases: [`evals/cases/literature-search/`](evals/cases/literature-search/) (local runner skips semantic cases; not counted as pass).
 - `defensive-writing-audit` synthetic fixtures: [`.agents/skills/defensive-writing-audit/tests/fixtures/cases.json`](.agents/skills/defensive-writing-audit/tests/fixtures/cases.json); fixture metrics are not real-manuscript accuracy.
+- `research-presentation` tests and synthetic examples live in the skill directory. Missing LibreOffice means render/visual QA was not executed. Native OMML math is not implemented.
 - **License is undetermined**; do not claim MIT, Apache-2.0, or any other license until a `LICENSE` file is added. See [open-questions.md](docs/decisions/open-questions.md).
 - Official GitHub remote, trademark, and brand legal clearance are still open; metadata lives in [`project.json`](project.json).
 - `run_evals.py` scores **deterministic script** cases only; agent/human semantic cases are skipped and **not** counted as passes.
@@ -152,7 +203,7 @@ Skill-local synthetic fixtures: [`.agents/skills/defensive-writing-audit/tests/f
 scholarlyops-skills/
 ├── README.md / README_EN.md
 ├── project.json                 # centralized branding/metadata
-├── .agents/skills/              # canonical skills root
+├── .agents/skills/              # canonical skills root, including research-presentation
 ├── docs/
 ├── evals/
 ├── tools/                       # validate_skills.py / run_evals.py
@@ -162,7 +213,8 @@ scholarlyops-skills/
 
 ## Dependencies
 
-- Using skills: a compatible agent (Cursor preferred); no mandatory app runtime.
+- Using skills: a compatible agent (Cursor preferred). Except for `research-presentation`, skills have no mandatory app runtime.
+- `research-presentation` PPTX generation also needs Node.js 18+ and `npm install` in that skill directory.
 - Validating this repo: Python **3.10+**, standard library only.
 
 ```bash
@@ -170,6 +222,7 @@ python tools/validate_skills.py
 python -m unittest discover -s tests -v
 python -m unittest discover -s .agents/skills/manuscript-audit/tests -v
 python -m unittest discover -s .agents/skills/defensive-writing-audit/tests -v
+python -m unittest discover -s .agents/skills/research-presentation/tests -v
 python tools/run_evals.py
 ```
 

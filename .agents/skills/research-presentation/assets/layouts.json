@@ -1,0 +1,33 @@
+{
+  "slide_width": 13.333,
+  "slide_height": 7.5,
+  "margin_x": 0.5,
+  "margin_y": 0.32,
+  "title_y": 0.28,
+  "title_h": 0.7,
+  "content_y": 1.15,
+  "content_h": 5.35,
+  "footer_y": 7.12,
+  "min_body_pt": 14,
+  "min_title_pt": 22,
+  "layouts": [
+    "title",
+    "section-divider",
+    "research-background",
+    "research-gap",
+    "research-question",
+    "study-design",
+    "methodology",
+    "workflow",
+    "results-chart",
+    "results-table",
+    "image-comparison",
+    "figure-analysis",
+    "literature-comparison",
+    "discussion",
+    "limitations",
+    "conclusion",
+    "references",
+    "qa"
+  ]
+}

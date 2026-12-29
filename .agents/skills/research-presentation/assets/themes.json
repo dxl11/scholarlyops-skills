@@ -1,0 +1,52 @@
+{
+  "academic-minimal": {
+    "background": "FFFFFF",
+    "title": "1F2933",
+    "body": "24303A",
+    "accent": "1F4E79",
+    "muted": "5B6770",
+    "bar": "E8EEF4",
+    "latin_font": "Calibri",
+    "cjk_font": "Microsoft YaHei"
+  },
+  "scientific-modern": {
+    "background": "F7F9FC",
+    "title": "102A43",
+    "body": "243B53",
+    "accent": "0B6E4F",
+    "muted": "627D98",
+    "bar": "D9E2EC",
+    "latin_font": "Calibri",
+    "cjk_font": "Microsoft YaHei"
+  },
+  "medical-research": {
+    "background": "FFFFFF",
+    "title": "0B3A4A",
+    "body": "1F2A30",
+    "accent": "0E7490",
+    "muted": "4B626C",
+    "bar": "E6F3F6",
+    "latin_font": "Calibri",
+    "cjk_font": "Microsoft YaHei"
+  },
+  "engineering-technical": {
+    "background": "F4F6F8",
+    "title": "1B1F23",
+    "body": "24292E",
+    "accent": "B45309",
+    "muted": "586069",
+    "bar": "E1E4E8",
+    "latin_font": "Consolas",
+    "cjk_font": "Microsoft YaHei"
+  },
+  "conference-presentation": {
+    "background": "FFFFFF",
+    "title": "111827",
+    "body": "1F2937",
+    "accent": "1D4ED8",
+    "muted": "4B5563",
+    "bar": "E5E7EB",
+    "latin_font": "Calibri",
+    "cjk_font": "Microsoft YaHei"
+  }
+}
